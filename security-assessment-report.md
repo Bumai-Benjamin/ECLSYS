@@ -6,7 +6,7 @@
 
 ECLSYS (NamVoting) is an Express + MySQL + EJS web application fronting a Truffle/Ganache blockchain voting contract, with email-OTP voter registration. A full-surface assessment was run with Burp Suite (MCP) for HTTP testing and Wireshark/tshark for loopback capture, covering every user-facing use case: account registration, voter and admin login, session handling, OTP wallet registration, authorization, injection, business logic, transport/headers, and dependencies.
 
-**The application layer is strongly engineered.** No authentication bypass, SQL injection, cross-site scripting, CSRF, path traversal, template exposure, or broken access control was found. Parameterized queries, bcrypt with timing-equalised user-enumeration defence, synchronizer-token CSRF, session regeneration on login, per-IP + per-account rate limiting, exhaustive output escaping, a robust path-canonicalization guard, and a sound voting contract (one-way phases, double-vote prevention, vote privacy) all held up under active testing.
+**The application layer is strongly engineered.** No authentication bypass, SQL injection, cross-site scripting, CSRF, path traversal, template exposure, or broken access control was found. Parameterized queries, bcrypt with timing-equalised user-enumeration defence, synchronizer-token CSRF, session regeneration on login, per-IP + per-account rate limiting, exhaustive output escaping, a robust path-canonicalization guard, and a sound voting contract — one-way phases, double-vote prevention, vote privacy, now **verified on-chain (28/28 checks)** — all held up under active testing.
 
 **The real gaps are at the configuration, deployment, and dependency layers**, not in application logic: network services bound to all interfaces (including the MySQL port), a dev-server route that serves `node_modules` over HTTP, and a dependency tree with many known CVEs. These are typical of a prototype and are straightforward to remediate before any shared or production deployment.
 
@@ -35,9 +35,9 @@ ECLSYS (NamVoting) is an Express + MySQL + EJS web application fronting a Truffl
 | 4 | Session management | cookie, `/logout`, `/me` | Cookie flags, logout invalidation, cache-control | **Secure.** HttpOnly+SameSite=Strict; server-side destroy; `/me` no-store. `Secure` flag pending prod (F-5). |
 | 5 | Voter wallet registration + OTP | `/form`,`/registerdata`,`/otpverify` | Session binding, underage, invalid wallet, OTP TTL/attempts/single-use, mail confinement | **Secure.** Own-ID only; <18 blocked; invalid wallet rejected; OTP to own email only; correct code accepted, wrong rejected; atomic chain-first rollback. |
 | 6 | View own status | `/me`,`/userInfo`,`/dashboard` | AuthN required, data minimisation | **Secure.** `/me` exposes no PII beyond first name/role/wallet flag; pages gated. |
-| 7 | Cast vote | `/voting` + contract | Contract review (double-vote, privacy, phase) | **Secure by contract** (source review). Not driven via MetaMask. |
-| 8 | Admin: add candidate | `/addCandidate` + contract | AuthZ; output escaping of candidate data | **Secure.** Admin-gated; candidate strings escaped on public pages (SEC-8). |
-| 9 | Admin: change phase | `/changePhase` + contract | AuthZ; one-way phase (SC-2) | **Secure.** Admin-gated; contract forbids backward/stale transitions. |
+| 7 | Cast vote | `/voting` + contract | **On-chain lifecycle exercised** (web3): double-vote, unregistered, invalid contestant, privacy | **Verified on-chain (28/28).** `AlreadyVoted`/`NotRegistered`/`InvalidContestant` all enforced; `VoteCast` carries only `contestantId`, `voters()` exposes no choice. Browser/MetaMask UI path not driven. |
+| 8 | Admin: add candidate | `/addCandidate` + contract | AuthZ; output escaping; **on-chain add + role gating** | **Secure + verified on-chain.** Admin-gated (non-admin `addContestant` reverts); candidate strings escaped (SEC-8); no add after `reg` phase. |
+| 9 | Admin: change phase | `/changePhase` + contract | AuthZ; **one-way phase exercised on-chain** | **Secure + verified on-chain.** Non-admin `changeState` reverts; backward/skip transitions revert (`InvalidPhaseChange`). |
 | 10 | Admin: view candidates | `/candidateDetails` | AuthZ | **Secure.** 403 for voters, redirect unauth. |
 | 11 | Admin: view registered voters | `/table_view` | AuthZ; on-chain reconciliation | **Secure.** Admin-only; shows DB↔chain status (Yes / Missing on blockchain). |
 | 12 | Public: results | `/result`,`/results.json` | Pre-close disclosure, 503 handling | **Secure.** `candidates:null` while phase≠done (SC-5); 503 discloses nothing when chain down. |
@@ -76,6 +76,12 @@ ECLSYS (NamVoting) is an Express + MySQL + EJS web application fronting a Truffl
 - **Impact:** None on loopback; on any real network this exposes credentials and sessions.
 - **Remediation:** Terminate TLS in front of the app in all non-local deployments; pair with `Secure` cookies (F-4) and HSTS served only over HTTPS (I-1).
 
+### F-6 (Low) — Admin logins via `/login` are not audited
+
+- **Evidence:** `routes/admin_login.js` records `audit.record(reg_id, 'admin_login')` on success, but `routes/login-route.js` (the general `/login`) records nothing. An admin account also authenticates through `/login` (it is not restricted to voters) and receives a full admin session (`role=admin`), yet no audit row is written. Confirmed in the `audit_log`: admin logins performed via `/login` during testing produced **zero** rows, while a pre-existing admin using `/adlogin` produced `admin_login` entries.
+- **Impact:** The audit trail for privileged access is incomplete — an administrator can obtain an admin session via `/login` with no record, undermining accountability and incident investigation.
+- **Remediation:** Record a login audit event whenever the resolved `role === 'admin'`, regardless of endpoint — ideally in `sessions.startSession` or a shared post-login step so the endpoint choice can't bypass it.
+
 ### Informational observations
 
 - **I-1 — HSTS over HTTP:** `Strict-Transport-Security` is emitted on plain-HTTP responses; browsers ignore it. Ensure production serves it on HTTPS only. (Prior O-2.)
@@ -96,6 +102,20 @@ ECLSYS (NamVoting) is an Express + MySQL + EJS web application fronting a Truffl
 - **Business logic:** session-binding (can't register a wallet to another ID), underage block, invalid-wallet rejection, results hidden until `done`, audit recount from on-chain events.
 - **Contract (`NamVoting.sol`):** OpenZeppelin AccessControl; one-way phases; `vote()` enforces registered + not-voted + valid contestant; tallies hidden until `done`; no voter↔choice linkage (vote privacy).
 - **Headers:** strong CSP (`default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri/form-action 'self'`), COOP/CORP same-origin, `Referrer-Policy: no-referrer`, `nosniff`, `X-XSS-Protection: 0`; no `Server`/`X-Powered-By` leak; TRACE/TRACK disabled.
+
+## On-chain business-logic testing (extended coverage)
+
+A fresh `NamVoting` instance was deployed to the local Ganache and the full election lifecycle was driven directly via web3 (bypassing the registrar-key mismatch, I-5, and MetaMask). **28 / 28 checks passed:**
+
+- **Access control:** non-admin `addContestant`, `voterRegisteration`, and `changeState` all revert.
+- **Phase enforcement:** `vote()` reverts in `reg`; `results()` reverts before `done`; `addContestant`/`voterRegisteration` revert after `reg`.
+- **One-way phases:** skipping (`reg`→`done`) and reversing (`voting`→`reg`) revert (`InvalidPhaseChange`).
+- **Registration:** double-registration reverts (`AlreadyRegistered`).
+- **Voting integrity:** unregistered → `NotRegistered`; contestant id `0`/`99` → `InvalidContestant`; a second vote by the same account → `AlreadyVoted`; vote after `done` → `WrongPhase`.
+- **Vote privacy:** `VoteCast` exposes only `contestantId` (no voter field); the `voters` mapping exposes only `isRegistered`/`hasVoted`, never the choice — no voter↔vote linkage on-chain.
+- **Results non-disclosure:** `contestants().voteCount` is `0` during `reg` and `voting`; the true tally (`[1,1]`) is returned only after `done`.
+
+This upgrades use cases 7–9 from source-review to **verified on-chain**. Caveats: the exact custom-error names were not decoded from revert data (but each prohibited action was constructed so its intended guard is the only possible revert cause), and the **browser/MetaMask UI path** plus the **app's server-mediated chain write** (blocked by I-5) were still not exercised end-to-end.
 
 ## Capture-analysis observations
 
