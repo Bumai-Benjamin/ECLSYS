@@ -1,0 +1,9 @@
+ECLSYS pentest capture summary
+File: evidence/captures/pentest-main-20261129-033033.pcapng (loopback, tcp port 3000 or 7545 or 2525)
+IP conversations: 127.0.0.1 <-> 127.0.0.1 ONLY (no external hosts; no egress).
+HTTP methods: POST 194, GET 122, TRACE/PUT/PATCH/DELETE/CONNECT 1 each (method probes).
+HTTP status codes: 200x251, 302x28 (auth redirects), 404x23, 403x9 (authz/CSRF blocks),
+                   429x6 (rate limit), 503x3 (chain fail-closed), 400x1.
+Wireshark security_audit: 1 medium = cleartext HTTP to localhost:3000 and 127.0.0.1:7545
+                          (expected on local dev; passwords/cookies/OTP over plain HTTP).
+No DNS/TLS anomalies, no unexpected destinations, no cleartext creds to external hosts.

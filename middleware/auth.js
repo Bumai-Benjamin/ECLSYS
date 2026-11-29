@@ -39,6 +39,10 @@ function protectStatic(req, res, next) {
     return res.status(400).send('Bad request');
   }
   if (p.indexOf('/views/') === 0 || /\.ejs$/.test(p)) return res.status(404).send('Not found');
+  // Security (assessment F-3): never serve node_modules over HTTP. lite-server
+  // re-adds a default /node_modules route, so block it here (this runs before
+  // any static handler) to stop dependency-tree disclosure.
+  if (p.indexOf('/node_modules') === 0) return res.status(404).send('Not found');
   if (ADMIN_FILES.indexOf(p) !== -1) return requireAdmin(req, res, next);
   if (VOTER_FILES.indexOf(p) !== -1) return requireLogin(req, res, next);
   next();

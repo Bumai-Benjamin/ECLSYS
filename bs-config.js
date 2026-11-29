@@ -13,9 +13,12 @@ require('./lib/mailer').checkAtStartup();
 module.exports = {
   "server": {
     "baseDir": ["./src", "./build/contracts"],
-    "routes": {
-      "/node_modules": "node_modules"
-    },
+    // Security (assessment F-3): the explicit "/node_modules" route was removed
+    // (it published the whole dependency tree over HTTP). NOTE: lite-server /
+    // BrowserSync still serves /node_modules as a built-in that bs-config cannot
+    // disable, so this dev server must NOT be exposed on a reachable interface
+    // (see SECURITY-HARDENING.md). middleware/auth.js 404s /node_modules whenever
+    // the Express app is served directly — the intended production path.
     middleware: {
       1: app,
   },
