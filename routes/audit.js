@@ -1,8 +1,9 @@
-// INT-4: public audit page. Everything on it comes from the contract (events,
-// phase, totals); nothing comes from the database, so no voter personal data
-// can appear here.
+// INT-4: audit page, for signed-in accounts (voters and admins). Everything on
+// it comes from the contract (events, phase, totals); nothing comes from the
+// database, so no voter personal data can appear here.
 var express = require('express');
 var router = express.Router();
+var auth = require('../middleware/auth');
 var ChainUnavailableError = require('../config/contract').ChainUnavailableError;
 var AuditEvents = require('../lib/audit-events');
 
@@ -29,7 +30,7 @@ function recountMatches(counts, results) {
   return results.every(function (total, i) { return (counts[i + 1] || 0) === Number(total); });
 }
 
-router.get('/audit', async function (req, res, next) {
+router.get('/audit', auth.requireLogin, async function (req, res, next) {
   var data;
   try {
     data = await req.app.locals.chain.audit();

@@ -13,19 +13,20 @@
       { id: 'register', label: 'Voter registration', href: '/form' },
       { id: 'voting', label: 'Voting', href: '/voting' },
       { id: 'results', label: 'Results', href: '/result' },
+      { id: 'audit', label: 'Audit', href: '/audit' },
       { id: 'logout', label: 'Log out', href: '/logout' }
     ],
     admin: [
-      { id: 'candidates', label: 'Candidates', href: '/candidateDetails' },
+      { id: 'dashboard', label: 'Dashboard', href: '/candidateDetails' },
       { id: 'add', label: 'Add candidate', href: '/addCandidate' },
       { id: 'voters', label: 'Voters', href: '/table_view' },
       { id: 'phase', label: 'Election phase', href: '/changePhase' },
+      { id: 'audit', label: 'Audit', href: '/audit' },
       { id: 'logout', label: 'Log out', href: '/logout' }
     ],
     public: [
       { id: 'home', label: 'Home', href: '/' },
       { id: 'results', label: 'Results', href: '/result' },
-      { id: 'audit', label: 'Audit', href: '/audit' },
       { id: 'signin', label: 'Sign in', href: '/login' }
     ]
   };
@@ -41,7 +42,6 @@
     register: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',
     voting: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/>',
     logout: '<path d="M14 7l5 5-5 5"/><path d="M19 12H8"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>',
-    candidates: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.4c1.8.8 3 2.8 3 5.6"/>',
     add: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 8v6"/><path d="M16 11h6"/>',
     voters: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M15 10h3"/><path d="M15 13.5h3"/>',
     phase: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'
@@ -124,7 +124,15 @@
     return '<div class="app-skeleton is-' + kind + '" aria-hidden="true">' + inner + '</div>';
   }
 
-  var api = { navFor: navFor, items: items, render: render, crumbLabel: crumbLabel, headParts: headParts, skeleton: skeleton };
+  // A public page marks what only signed-in accounts may use (the audit links)
+  // with data-signed-in hidden; this shows it once /me says someone is.
+  function revealSignedIn(me, doc) {
+    if (!me || !me.loggedIn) return;
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-signed-in]'), function (el) { el.hidden = false; });
+  }
+
+  var api = { navFor: navFor, items: items, render: render, crumbLabel: crumbLabel, headParts: headParts, skeleton: skeleton,
+    revealSignedIn: revealSignedIn };
   root.Shell = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
@@ -238,6 +246,12 @@
     if (nav !== drawn) {
       body.classList.remove('nav-' + drawn);
       draw(nav);
+    }
+    // /me can answer before the page below this script has been parsed
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { revealSignedIn(me, document); });
+    } else {
+      revealSignedIn(me, document);
     }
   });
 

@@ -595,7 +595,8 @@ details.raw dd { margin: 0; }
 .lede { max-width: 46ch; margin: 0 0 28px; font-size: 17px; color: var(--muted); }
 .hero-copy .actions { margin-top: 0; }
 
-.link-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* equal columns for however many cards show (the audit card needs sign-in) */
+.link-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; }
 .link-card {
   display: flex;
   align-items: center;
@@ -715,7 +716,8 @@ html.is-ready .home > .link-cards { animation: none; }
   .hero-copy h1 { font-size: 1.85rem; }
   .hero-copy .actions { flex-direction: column; align-items: stretch; width: 100%; }
   .hero-copy .actions .btn { width: 100%; }
-  .link-cards, .sk-row { grid-template-columns: 1fr; }
+  .link-cards { grid-auto-flow: row; }
+  .sk-row { grid-template-columns: 1fr; }
   .page-head, .auth-wrap .page-head { grid-template-columns: 120px minmax(0, 1fr); }
   .page-head-logo, .auth-wrap .page-head-logo { min-height: 120px; }
   .page-head-body { padding: 18px; }

@@ -52,7 +52,9 @@ describe('UI redesign: sidebar', function () {
 describe('UI redesign: page header card', function () {
   it('names the page after its nav item, or the given label', function () {
     expect(Shell.crumbLabel('public', 'results', 'Results')).to.equal('Results');
-    expect(Shell.crumbLabel('public', 'audit', 'Election audit')).to.equal('Audit');
+    expect(Shell.crumbLabel('voter', 'audit', 'Election audit')).to.equal('Audit');
+    // /audit is drawn before /me answers, so its header names the breadcrumb itself
+    expect(read('views/audit.ejs')).to.contain('<header class="page-intro" data-crumb="Audit">');
     expect(Shell.crumbLabel('admin', 'phase', 'Election phase')).to.equal('Election phase');
     expect(Shell.crumbLabel('public', 'error', 'Something went wrong')).to.equal('Something went wrong');
     expect(Shell.crumbLabel('', '', 'Sign in to vote', 'Sign in')).to.equal('Sign in');
@@ -120,7 +122,7 @@ describe('UI redesign: home page', function () {
 
   it('has three link cards and no staff link in the body', function () {
     [['/result', 'See results'], ['/audit', 'Check the count'], ['/userInfo', 'How it works']].forEach(function (c) {
-      expect(html).to.match(new RegExp('<a class="link-card" href="' + c[0] + '">[\\s\\S]*?' + c[1]));
+      expect(html).to.match(new RegExp('<a class="link-card" href="' + c[0] + '"[^>]*>[\\s\\S]*?' + c[1]));
     });
     expect(html).not.to.contain('/adlogin');
     expect(html).to.contain('<script src="js/pages/home-page.js"></script>');
@@ -139,7 +141,7 @@ describe('UI redesign: results page', function () {
   it('the waiting message is an empty-state card with a clock and a button to the audit page', function () {
     var html = read('result.html');
     expect(html).to.match(/<section id="results-waiting" class="panel empty-card">\s*<div class="empty-icon is-warning" aria-hidden="true"><svg/);
-    expect(html).to.match(/<a class="btn btn-secondary-outline" href="\/audit">Go to the audit page<\/a>/);
+    expect(html).to.match(/<a class="btn btn-secondary-outline" href="\/audit" data-signed-in hidden>Go to the audit page<\/a>/);
   });
 });
 

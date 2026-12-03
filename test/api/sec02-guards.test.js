@@ -4,7 +4,7 @@ var expect = require('chai').expect;
 var h = require('./helpers');
 
 var ADMIN_ROUTES = ['/addCandidate', '/changePhase', '/candidateDetails', '/table_view'];
-var VOTER_ROUTES = ['/form', '/userInfo', '/voting', '/vote_area', '/dashboard'];
+var VOTER_ROUTES = ['/form', '/userInfo', '/voting', '/vote_area', '/dashboard', '/audit'];
 
 // Ways a static file server on Windows can be talked into serving a file.
 var RAW_ADMIN_FILE_VARIANTS = [

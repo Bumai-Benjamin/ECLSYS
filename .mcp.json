@@ -1,0 +1,22 @@
+{
+    "mcpServers": {
+        "seleniumboot": {
+            "command": "C:\\Users\\Tenebi 1\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\seleniumboot-mcp.exe",
+            "args": []
+        },
+        "burp": {
+            "type": "http",
+            "url": "http://127.0.0.1:4444/"
+        },
+        "wireshark": {
+            "command": "C:\\Users\\Tenebi 1\\AppData\\Local\\wireshark-mcp\\.venv\\Scripts\\python.exe",
+            "args": [
+                "C:\\Users\\Tenebi 1\\AppData\\Local\\wireshark-mcp\\wireshark_mcp.py"
+            ],
+            "env": {
+                "WIRESHARK_TSHARK_PATH": "C:\\Program Files\\Wireshark\\tshark.exe",
+                "WIRESHARK_CAPTURE_DIR": "D:\\GIT Projects\\ECLSYS\\evidence\\captures"
+            }
+        }
+    }
+}

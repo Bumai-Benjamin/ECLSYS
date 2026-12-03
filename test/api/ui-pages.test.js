@@ -179,6 +179,23 @@ describe('UI-8 admin pages', function () {
     expect(html).to.match(/id="candidate-added"[\s\S]*Candidate added\.[\s\S]*href="\/candidateDetails"/);
   });
 
+  it('/candidateDetails is the admin Dashboard', function () {
+    var html = page('adminCandidateDetails.html');
+    expect(html).to.contain('<title>Dashboard · ECN E-Vote admin</title>');
+    expect(html).to.match(/<body data-nav="admin" data-page="dashboard">/);
+    expect(html).to.contain('<h1>Dashboard</h1>');
+  });
+
+  it('signed-out visitors see no audit links on public pages', function () {
+    ['index.html', 'result.html'].forEach(function (f) {
+      var html = page(f);
+      expect(html, f).to.contain('href="/audit"');
+      var signedOut = html.replace(/<(\w+)\b[^>]*\sdata-signed-in hidden[^>]*>[\s\S]*?<\/\1>/g, '');
+      expect(signedOut, f).not.to.contain('href="/audit"');
+      expect(signedOut, f).not.to.contain('audit page');
+    });
+  });
+
   it('/candidateDetails has an empty state linking to Add candidate', function () {
     var html = page('adminCandidateDetails.html');
     expect(html).to.match(/id="candidates-empty"[\s\S]*No candidates yet\.[\s\S]*href="\/addCandidate"/);

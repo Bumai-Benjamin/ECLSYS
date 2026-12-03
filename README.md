@@ -129,11 +129,13 @@ email OTP), `/userInfo`, `/voting`, `/result`; admin: `/adlogin`,
    ID number, press **Use my MetaMask wallet**, then type the code we email you.
 3. **Vote** (once voting is open): choose a candidate, press **Review my vote**,
    check the name, then **Cast vote** and confirm in MetaMask. Keep the receipt.
-4. **Results** appear when voting closes; anyone can re-count on `/audit`.
+4. **Results** appear when voting closes; anyone signed in can re-count on
+   **Audit** (`/audit`).
 
 **Election staff** sign in at `/adlogin` and use, in order: **Add candidate**,
-**Candidates**, **Voters**, and **Election phase** (Open voting, then Close
-voting; each needs the word OPEN or CLOSE typed to confirm, and can't be undone).
+**Dashboard** (the candidate list), **Voters**, and **Election phase** (Open
+voting, then Close voting; each needs the word OPEN or CLOSE typed to confirm,
+and can't be undone). **Audit** is in their menu too.
 
 **MetaMask messages** appear in the panel at the top of each page: install
 MetaMask, connect, switch to the election network (a button adds Ganache, chain

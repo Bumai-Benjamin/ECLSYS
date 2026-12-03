@@ -17,9 +17,9 @@
   <script src="/js/shell.js"></script>
   <div class="page">
     <main id="content" class="page-main" tabindex="-1">
-      <header class="page-intro">
+      <header class="page-intro" data-crumb="Audit">
         <h1>Election audit</h1>
-        <p>Read directly from the voting contract. Anyone can check these numbers.</p>
+        <p>Read directly from the voting contract. Anyone with an account can check these numbers.</p>
       </header>
       <% if (unavailable) { %>
         <div class="alert alert-danger" role="alert"><%= unavailable %></div>

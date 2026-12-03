@@ -3,6 +3,15 @@
 Requirement IDs refer to [REQUIREMENTS.md](REQUIREMENTS.md). Decisions are in
 [docs/decisions.md](docs/decisions.md).
 
+## Admin Dashboard and signed-in audit page (2026-11-29)
+
+- The admin **Candidates** page is now called **Dashboard** (menu, title,
+  heading). Its address is still `/candidateDetails`.
+- **INT-4** `/audit` needs an account: signed-out visitors are sent to
+  `/login`. **Audit** moved from the signed-out menu to the voter and admin
+  menus, and the home and results pages show their audit links only to
+  signed-in people. Election results stay public.
+
 ## UI audit fixes (2026-11-07)
 
 Fixes from a UI audit of every page. 331 API tests pass; screenshots in

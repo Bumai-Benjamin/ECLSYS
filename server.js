@@ -87,7 +87,7 @@ function createApp(options) {
   app.use('/', RegisterRouter);
   app.use('/', AdminLogin);
   app.use('/', Tableview);
-  app.use('/', AuditPage);   // INT-4: public
+  app.use('/', AuditPage);   // INT-4: signed-in accounts
   app.use('/', ResultsData); // public totals once voting is closed
   app.use('/', MeRoute);     // UI-1: who is signed in (no personal data)
 

@@ -21,19 +21,32 @@ describe('UI-5 shell nav', function () {
 
   it('public items never include Log out', function () {
     var ids = Shell.items('public').map(function (i) { return i.id; });
-    expect(ids).to.deep.equal(['home', 'results', 'audit', 'signin']);
+    expect(ids).to.deep.equal(['home', 'results', 'signin']);
   });
 
   it('voter items', function () {
     expect(Shell.items('voter').map(function (i) { return i.id; }))
-      .to.deep.equal(['dashboard', 'info', 'register', 'voting', 'results', 'logout']);
+      .to.deep.equal(['dashboard', 'info', 'register', 'voting', 'results', 'audit', 'logout']);
   });
 
-  it('admin items in election order', function () {
+  it('admin items in election order, starting at the Dashboard', function () {
     expect(Shell.items('admin').map(function (i) { return i.id; }))
-      .to.deep.equal(['candidates', 'add', 'voters', 'phase', 'logout']);
+      .to.deep.equal(['dashboard', 'add', 'voters', 'phase', 'audit', 'logout']);
     expect(Shell.items('admin').map(function (i) { return i.href; }))
-      .to.deep.equal(['/candidateDetails', '/addCandidate', '/table_view', '/changePhase', '/logout']);
+      .to.deep.equal(['/candidateDetails', '/addCandidate', '/table_view', '/changePhase', '/audit', '/logout']);
+    expect(Shell.items('admin')[0].label).to.equal('Dashboard');
+  });
+
+  it('shows signed-in-only parts of a page to voters and admins only', function () {
+    function reveal(me) {
+      var parts = [{ hidden: true }, { hidden: true }];
+      Shell.revealSignedIn(me, { querySelectorAll: function (sel) { return sel === '[data-signed-in]' ? parts : []; } });
+      return parts.map(function (p) { return p.hidden; });
+    }
+    expect(reveal(null)).to.deep.equal([true, true]);
+    expect(reveal({ loggedIn: false })).to.deep.equal([true, true]);
+    expect(reveal({ loggedIn: true, role: 'voter' })).to.deep.equal([false, false]);
+    expect(reveal({ loggedIn: true, role: 'admin' })).to.deep.equal([false, false]);
   });
 
   it('render marks the active page once', function () {
