@@ -1,0 +1,288 @@
+{
+  "voters": {
+    "e1-v1": {
+      "email": "e1-v1@example.test",
+      "id": "92071000101",
+      "wallet": "0xCF82b9d0F369Df4746aaC196224bc3B17Da3C95e",
+      "commitment": "18770597290907039517818416738198892073633727398633174300273540410882230017002",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 56,
+          "status": 200,
+          "alert": "An account with this email address or ID number already exists."
+        },
+        "login": {
+          "ms": 1009,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 1144,
+        "t0_form": "2026-12-06T22:40:38.576Z",
+        "formMs": 131,
+        "keyCreateMs": 2215,
+        "keyLockMs": 1111,
+        "t1_keyReady": "2026-12-06T22:40:42.035Z",
+        "registerdataMs": 161,
+        "t2_otpIssued": "2026-12-06T22:40:42.264Z",
+        "otpReadMs": 10493,
+        "t3_otpRead": "2026-12-06T22:40:52.758Z",
+        "otpverifyMs": 2077,
+        "t4_registered": "2026-12-06T22:40:54.835Z",
+        "totalMs": 16260
+      }
+    },
+    "e1-v2": {
+      "email": "e1-v2@example.test",
+      "id": "92071000102",
+      "wallet": "0xC935Ce6B9907ca484de857146CeED0821309428E",
+      "commitment": "3806951511092919560117702439594321148835949343187199362442226401696972955570",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 2173,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 821,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3431,
+        "t0_form": "2026-12-06T22:40:58.421Z",
+        "formMs": 69,
+        "keyCreateMs": 1697,
+        "keyLockMs": 1955,
+        "t1_keyReady": "2026-12-06T22:41:02.142Z",
+        "registerdataMs": 135,
+        "t2_otpIssued": "2026-12-06T22:41:02.361Z",
+        "otpReadMs": 34906,
+        "t3_otpRead": "2026-12-06T22:41:37.267Z",
+        "otpverifyMs": 1508,
+        "t4_registered": "2026-12-06T22:41:38.775Z",
+        "totalMs": 40354
+      }
+    },
+    "e1-v3": {
+      "email": "e1-v3@example.test",
+      "id": "92071000103",
+      "wallet": "0x6E036ea769dF69Da95Af11b53D26D729775bf8A8",
+      "commitment": "8611017644356569926446655963689147253557228067820671278153550488307821210745",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 3108,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1018,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4423,
+        "t0_form": "2026-12-06T22:41:43.300Z",
+        "formMs": 102,
+        "keyCreateMs": 1973,
+        "keyLockMs": 1674,
+        "t1_keyReady": "2026-12-06T22:41:47.049Z",
+        "registerdataMs": 149,
+        "t2_otpIssued": "2026-12-06T22:41:47.254Z",
+        "otpReadMs": 43137,
+        "t3_otpRead": "2026-12-06T22:42:30.391Z",
+        "otpverifyMs": 6834,
+        "t4_registered": "2026-12-06T22:42:37.225Z",
+        "totalMs": 53925
+      }
+    },
+    "e1-v4": {
+      "email": "e1-v4@example.test",
+      "id": "92071000104",
+      "wallet": "0x5E509d8bAC681F82B6AF20DcD0A5a8f6535A72D7",
+      "commitment": "13992735576426706903225753735132100734475812159637350417924443517276862849913",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 2355,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 5400,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 8188,
+        "t0_form": "2026-12-06T22:42:45.492Z",
+        "formMs": 703,
+        "keyCreateMs": 2041,
+        "keyLockMs": 678,
+        "t1_keyReady": "2026-12-06T22:42:48.914Z",
+        "registerdataMs": 207,
+        "t2_otpIssued": "2026-12-06T22:42:49.816Z",
+        "otpReadMs": 45509,
+        "t3_otpRead": "2026-12-06T22:43:35.325Z",
+        "otpverifyMs": 4094,
+        "t4_registered": "2026-12-06T22:43:39.420Z",
+        "totalMs": 53928
+      }
+    },
+    "e1-v5": {
+      "email": "e1-v5@example.test",
+      "id": "92071000105",
+      "wallet": "0xe0f3c22F1e58BEe43B4CB8e382244beAE26FC7Ec",
+      "commitment": "12659216790191312831566085927268693927684168631367181998012558071166357904147",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 1017,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 4173,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 5347,
+        "t0_form": "2026-12-06T22:43:44.781Z",
+        "formMs": 143,
+        "keyCreateMs": 161,
+        "keyLockMs": 3371,
+        "t1_keyReady": "2026-12-06T22:43:48.456Z",
+        "registerdataMs": 122,
+        "t2_otpIssued": "2026-12-06T22:43:48.874Z",
+        "otpReadMs": 8495,
+        "t3_otpRead": "2026-12-06T22:43:57.370Z",
+        "otpverifyMs": 3946,
+        "t4_registered": "2026-12-06T22:44:01.316Z",
+        "totalMs": 16536
+      }
+    },
+    "e1-v6": {
+      "email": "e1-v6@example.test",
+      "id": "92071000106",
+      "wallet": "0x87b24C914FFEA9c671856a5F2D79921Ab94A6dEd",
+      "commitment": "10695433792605612868200993696177981031576299499844372082547598299723324908931",
+      "ok": true,
+      "alert": "You are successfully registered",
+      "timing": {
+        "register": {
+          "ms": 753,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 3766,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4608,
+        "t0_form": "2026-12-06T22:44:05.933Z",
+        "formMs": 55,
+        "keyCreateMs": 162,
+        "keyLockMs": 749,
+        "t1_keyReady": "2026-12-06T22:44:06.899Z",
+        "registerdataMs": 194,
+        "t2_otpIssued": "2026-12-06T22:44:07.182Z",
+        "otpReadMs": 28474,
+        "t3_otpRead": "2026-12-06T22:44:35.656Z",
+        "otpverifyMs": 3795,
+        "t4_registered": "2026-12-06T22:44:39.452Z",
+        "totalMs": 33519
+      }
+    }
+  },
+  "extra": {},
+  "contract": "0x08A7516e6235c52EF8D18939a0779694E13f8ca3",
+  "semaphore": "0x5212210CA4BC7fEefC24b1ff870aA5A55b37aFDb",
+  "electionId": "49403244271509698818328065884329374518903540899",
+  "groupId": "0",
+  "votes": {
+    "e1-v2": {
+      "status": 200,
+      "body": {
+        "txHash": "0x08c50ccb37ee01f7864b9ef1d70ab0cb43ad79d0089b9656e0891dcd5c2a7e47",
+        "blockNumber": 659,
+        "status": 1,
+        "nullifier": "8530574678326411668472844929788538195067732642113432764136781334535681636500"
+      },
+      "timing": {
+        "groupMs": 304,
+        "proofMs": 8851,
+        "relayMs": 12250
+      },
+      "sentAt": "2026-12-06T23:04:23.511Z",
+      "contestant": 1,
+      "viaSession": true
+    },
+    "e1-v3": {
+      "status": 200,
+      "body": {
+        "txHash": "0x51f3a9955d10f9c1f7a78532ca7306f77de5c5a83d4cff0574d4222ca2203fb0",
+        "blockNumber": 660,
+        "status": 1,
+        "nullifier": "16054052204597278747055856391857695523548524314859199319460417411073293019577"
+      },
+      "timing": {
+        "groupMs": 264,
+        "proofMs": 4567,
+        "relayMs": 13821
+      },
+      "sentAt": "2026-12-06T23:05:10.430Z",
+      "contestant": 1,
+      "viaSession": true
+    },
+    "e1-v4": {
+      "status": 200,
+      "body": {
+        "txHash": "0x03786e5c668fcc321b0f0f490bb0f40631d64abd8c056b5fa6c40c93a297c9b3",
+        "blockNumber": 662,
+        "status": 1,
+        "nullifier": "19465293606408533904509772115723958871873198335376428548721071712520809202335"
+      },
+      "timing": {
+        "groupMs": 247,
+        "proofMs": 4454,
+        "relayMs": 13726
+      },
+      "sentAt": "2026-12-06T23:06:11.022Z",
+      "contestant": 2,
+      "viaSession": true
+    },
+    "e1-v5": {
+      "status": 200,
+      "body": {
+        "txHash": "0x3d633c3361297bfffa8ab98e488c8fc35136568804e1f953cb88affe3615a673",
+        "blockNumber": 663,
+        "nullifier": "18550432575554832573184784850897426308638929345638017905043988601873803017700"
+      },
+      "contestant": 2,
+      "viaSession": false,
+      "sender": "acct3"
+    }
+  },
+  "v2proof": {
+    "merkleTreeDepth": "10",
+    "merkleTreeRoot": "10401927120035021235222110387941984703126565401553324544939394594528200417898",
+    "nullifier": "8530574678326411668472844929788538195067732642113432764136781334535681636500",
+    "message": "1",
+    "scope": "49403244271509698818328065884329374518903540899",
+    "points": [
+      "5095941055820301157203266925052344266530461822767324286408375502488812005062",
+      "20461478259238551188150827831458934922302074974693089703902096026683647808644",
+      "25725155496772112219462133003595686867968737541878665627622547931111924267",
+      "16818825386476977042545868855146594969316008421360034083155687895359764563418",
+      "5860880313734495445145295368513172961265416883162661843228007620202135695901",
+      "3690349147368092571778574538635769712777179235427249495499835066248220937236",
+      "10968578934847650579910837961474460593798833481809535938154896103110737440618",
+      "1398388530451259612848561349660681972200520886855342631671334360277073322395"
+    ]
+  }
+}

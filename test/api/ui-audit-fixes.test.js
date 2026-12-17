@@ -31,6 +31,12 @@ function closedElection() {
 }
 
 describe('UI audit: stylesheet', function () {
+  // E2E run 2, D-4: Bootstrap's reboot sets `dialog { display: block }`, so a
+  // closed <dialog> stayed on the page (the "Check your vote" box after a vote).
+  it('hides a dialog that is not open, despite Bootstrap reboot', function () {
+    expect(CSS).to.match(/dialog:not\(\[open\]\)\s*\{[^}]*display:\s*none/);
+  });
+
   it('the Show password button keeps its own width, so the password box gets the rest of the row', function () {
     var rule = /\.auth-card \.password-row \.btn\s*\{[^}]*width:\s*auto[^}]*\}/;
     expect(CSS).to.match(rule);

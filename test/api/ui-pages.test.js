@@ -129,8 +129,11 @@ describe('UI-7 voter pages', function () {
     expect(html).to.match(/<div id="vote-progress"[^>]*aria-live="polite"/);
     expect(html).to.match(/<section id="receipt"[^>]*hidden/);
     expect(html).to.match(/<section id="already-voted"[^>]*hidden/);
-    ['receipt-tx', 'receipt-block'].forEach(function (id) { expect(html).to.contain('id="' + id + '"'); });
-    expect(html).to.contain('Your choice is not stored next to your name.');
+    ['receipt-tx', 'receipt-block', 'receipt-nullifier'].forEach(function (id) { expect(html).to.contain('id="' + id + '"'); });
+    // ANON-2/5: the voting key fields and the anonymity statement
+    ['key-passphrase', 'key-file', 'key-saved'].forEach(function (id) { expect(html).to.contain('id="' + id + '"'); });
+    expect(html).to.contain('Your vote is anonymous.');
+    expect(html).to.contain('js/semaphore.bundle.js');
     expect(html).to.match(/<a[^>]+href="\/audit"/);
     expect(html).to.match(/id="already-voted"[\s\S]*href="\/result"/);
   });
@@ -235,6 +238,9 @@ describe('UI final-review fixes', function () {
   });
 
   it('every transaction checks the contract loaded first (review I3)', function () {
-    expect((APP.match(/if \(!App\.contractReady\(\)\) return null;/g) || []).length).to.equal(4);
+    // three MetaMask transactions; the vote (ANON-3) goes through the relayer
+    // and checks that the election was read instead
+    expect((APP.match(/if \(!App\.contractReady\(\)\) return null;/g) || []).length).to.equal(3);
+    expect(APP).to.match(/castVote: function[\s\S]*?if \(!App\.electionId\)/);
   });
 });

@@ -60,6 +60,41 @@
         </div>
       </section>
 
+      <section class="panel" aria-labelledby="users-title">
+        <h2 id="users-title">All users</h2>
+        <p class="muted">Every account on the system, whether or not it has registered to vote.</p>
+        <div class="table-wrap">
+          <table class="table table-stack">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">ID number</th>
+                <th scope="col">Role</th>
+                <th scope="col">Registered</th>
+                <th scope="col">Account address</th>
+              </tr>
+            </thead>
+            <tbody>
+            <% if (typeof users != 'undefined' && users.length) { users.forEach(function(u){ var reg = /^yes$/i.test(u.Is_registered); %>
+              <tr>
+                <td data-label="#"><%= u.reg_id %></td>
+                <td data-label="Name"><%= u.first_name %> <%= u.last_name %></td>
+                <td data-label="Email"><%= u.email_address %></td>
+                <td data-label="ID number"><%= u.id_number %></td>
+                <td data-label="Role"><%= u.role %></td>
+                <td data-label="Registered"><span class="badge <%= reg ? 'badge-yes' : 'badge-unknown' %>"><%= reg ? 'Registered' : 'Not registered' %></span></td>
+                <td data-label="Account address"><code class="full-hash"><%= u.account_address %></code></td>
+              </tr>
+            <% }) } else { %>
+              <tr><td colspan="7" class="empty-state">No users found.</td></tr>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <details id="recovery-tools" class="tools">
         <summary>Recovery tools</summary>
         <h2 id="recovery-title">Recovery: register an address on-chain</h2>

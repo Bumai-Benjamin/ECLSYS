@@ -1,0 +1,329 @@
+Bundled license information:
+
+ieee754/index.js:
+  /*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
+
+buffer/index.js:
+  /*!
+   * The buffer module from node.js, for the browser.
+   *
+   * @author   Feross Aboukhadijeh <https://feross.org>
+   * @license  MIT
+   */
+
+@zk-kit/utils/dist/lib.commonjs/type-checks.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/error-handlers.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/conversions.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/scalar.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/f1-field.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/baby-jubjub/dist/index.cjs:
+  /**
+   * @module @zk-kit/baby-jubjub
+   * @version 1.0.3
+   * @file A JavaScript library for adding points to the curve.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/baby-jubjub}
+  */
+
+buffer/index.js:
+  /*!
+   * The buffer module from node.js, for the browser.
+   *
+   * @author   Feross Aboukhadijeh <https://feross.org>
+   * @license  MIT
+   */
+
+@zk-kit/utils/dist/index.browser.js:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/type-checks.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/error-handlers.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/conversions.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/scalar.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/f1-field.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.2.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/eddsa-poseidon/dist/index.cjs:
+  /**
+   * @module @zk-kit/eddsa-poseidon
+   * @version 1.0.4
+   * @file A JavaScript EdDSA library for secure signing and verification using Poseidon the Baby Jubjub elliptic curve.
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/eddsa-poseidon}
+  */
+
+buffer/index.js:
+  /*!
+   * The buffer module from node.js, for the browser.
+   *
+   * @author   Feross Aboukhadijeh <https://feross.org>
+   * @license  MIT
+   */
+
+@zk-kit/utils/dist/lib.commonjs/type-checks.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/error-handlers.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/conversions.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@semaphore-protocol/identity/dist/index.cjs:
+  /**
+   * @module @semaphore-protocol/identity
+   * @version 4.14.5
+   * @file A library to create Semaphore identities.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/semaphore-protocol/semaphore/tree/main/packages/identity}
+  */
+
+buffer/index.js:
+  /*!
+   * The buffer module from node.js, for the browser.
+   *
+   * @author   Feross Aboukhadijeh <https://feross.org>
+   * @license  MIT
+   */
+
+@zk-kit/utils/dist/lib.commonjs/type-checks.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.4.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.commonjs/error-handlers.cjs:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.4.1
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/lean-imt/dist/index.cjs:
+  /**
+   * @module @zk-kit/lean-imt
+   * @version 2.2.5
+   * @file Lean Incremental Merkle tree implementation in TypeScript.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/zk-kit/zk-kit/tree/main/packages/lean-imt}
+  */
+
+@semaphore-protocol/group/dist/index.cjs:
+  /**
+   * @module @semaphore-protocol/group
+   * @version 4.14.5
+   * @file A library to create and manage Semaphore groups.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/semaphore-protocol/semaphore/tree/main/packages/group}
+  */
+
+@zk-kit/utils/dist/lib.esm/proof-packing.js:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@semaphore-protocol/utils/dist/lib.esm/semaphore-interface.json.js:
+  /**
+   * @module @semaphore-protocol/utils
+   * @version 4.14.5
+   * @file A library to provide utility functions to the other Semaphore packages.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/semaphore-protocol/semaphore/tree/main/packages/utils}
+  */
+
+@semaphore-protocol/utils/dist/lib.esm/constants.js:
+  /**
+   * @module @semaphore-protocol/utils
+   * @version 4.14.5
+   * @file A library to provide utility functions to the other Semaphore packages.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/semaphore-protocol/semaphore/tree/main/packages/utils}
+  */
+
+@zk-kit/artifacts/dist/index.browser.js:
+  /**
+   * @module @zk-kit/artifacts
+   * @version 2.0.1
+   * @file Utilities for downloading snark artifacts
+   * @copyright Ethereum Foundation 2024
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/snark-artifacts/tree/main/packages/artifacts}
+  */
+
+@zk-kit/utils/dist/lib.esm/type-checks.js:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+@zk-kit/utils/dist/lib.esm/error-handlers.js:
+  /**
+   * @module @zk-kit/utils
+   * @version 1.3.0
+   * @file Essential zero-knowledge utility library for JavaScript developers.
+   * @copyright Ethereum Foundation 2025
+   * @license MIT
+   * @see [Github]{@link https://github.com/privacy-scaling-explorations/zk-kit/tree/main/packages/utils}
+  */
+
+snarkjs/build/browser.esm.js:
+  /**
+   * [js-sha3]{@link https://github.com/emn178/js-sha3}
+   *
+   * @version 0.8.0
+   * @author Chen, Yi-Cyuan [emn178@gmail.com]
+   * @copyright Chen, Yi-Cyuan 2015-2018
+   * @license MIT
+   */
+
+@noble/hashes/esm/utils.js:
+  /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+
+@semaphore-protocol/proof/dist/index.browser.js:
+  /**
+   * @module @semaphore-protocol/proof
+   * @version 4.14.5
+   * @file A library to generate and verify Semaphore proofs.
+   * @copyright Ethereum Foundation 2026
+   * @license MIT
+   * @see [Github]{@link https://github.com/semaphore-protocol/semaphore/tree/main/packages/proof}
+  */

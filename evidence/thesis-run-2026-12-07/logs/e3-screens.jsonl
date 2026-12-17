@@ -1,0 +1,55 @@
+{"at":"2026-12-07T18:19:54.683Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:19:54.837Z","test":"E3 addContestant A","from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0x2784372ba22da562231612f82f3c42e79e48fe8c9ae3a5ea46d458ec2765004c","block":789,"gas":165368}
+{"at":"2026-12-07T18:19:54.945Z","test":"E3 addContestant B","from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0x5c28cc991d27b0b6c82da538c23813fb7dc04591ccba217cfd99d34d7774aac7","block":790,"gas":148256}
+{"at":"2026-12-07T18:20:24.300Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:22:24.963Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:22:54.127Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:23:35.745Z","test":"E3 register e3r-v1","ok":true,"alert":"You are successfully registered"}
+{"at":"2026-12-07T18:23:46.080Z","test":"E3 register e3r-v2","ok":true,"alert":"You are successfully registered"}
+{"at":"2026-12-07T18:24:17.227Z","test":"AT-07 expiry code issued","voter":"e3r-exp@example.test","issuedAt":"2026-12-07T18:24:15.578Z"}
+{"at":"2026-12-07T18:24:49.416Z","test":"AT-07 code from a second session","alert":"The blockchain is not available. Ask an administrator to run npm run migrate."}
+{"at":"2026-12-07T18:24:51.711Z","test":"AT-07 wrong code 1","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:24:53.418Z","test":"AT-07 wrong code 2","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:24:55.429Z","test":"AT-07 wrong code 3","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:24:57.183Z","test":"AT-07 wrong code 4","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:25:52.866Z","test":"AT-07 wrong code 5","alert":"The blockchain is not available. Ask an administrator to run npm run migrate."}
+{"at":"2026-12-07T18:26:34.913Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:27:10.117Z","test":"AT-07 expiry code issued","voter":"e3q-exp@example.test","issuedAt":"2026-12-07T18:27:06.059Z"}
+{"at":"2026-12-07T18:27:30.058Z","test":"AT-07 code from a second session","alert":"The blockchain is not available. Ask an administrator to run npm run migrate."}
+{"at":"2026-12-07T18:27:33.528Z","test":"AT-07 wrong code 1","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:27:44.247Z","test":"AT-07 wrong code 2","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:27:45.937Z","test":"AT-07 wrong code 3","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:27:47.710Z","test":"AT-07 wrong code 4","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:28:34.145Z","test":"AT-07 wrong code 5","alert":"The blockchain is not available. Ask an administrator to run npm run migrate."}
+{"at":"2026-12-07T18:34:20.203Z","test":"E3 SETUP","contract":"0x785deA8619de6c3A1DB38865622823634D3f3169","electionId":"687173291709454875065489857102227054460332355945","phase":0}
+{"at":"2026-12-07T18:34:55.922Z","test":"AT-07 expiry code issued","voter":"e3p-exp@example.test","issuedAt":"2026-12-07T18:34:47.762Z"}
+{"at":"2026-12-07T18:35:27.512Z","test":"AT-07 code from a second session","alert":"No registration is in progress. Please start the registration again."}
+{"at":"2026-12-07T18:35:29.682Z","test":"AT-07 wrong code 1","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:35:31.519Z","test":"AT-07 wrong code 2","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:35:33.313Z","test":"AT-07 wrong code 3","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:35:35.195Z","test":"AT-07 wrong code 4","alert":"That code is wrong. Please try again."}
+{"at":"2026-12-07T18:36:31.012Z","test":"AT-07 wrong code 5","alert":"Too many wrong codes. Please start the registration again to get a new code."}
+{"at":"2026-12-07T18:36:35.597Z","test":"AT-07 right code after lock","alert":"No registration is in progress. Please start the registration again."}
+{"at":"2026-12-07T18:37:11.919Z","test":"AT-07 restart and complete","ok":true,"alert":"You are successfully registered"}
+{"at":"2026-12-07T18:37:15.196Z","test":"AT-07 replay used code","alert":"No registration is in progress. Please start the registration again."}
+{"at":"2026-12-07T18:40:05.546Z","test":"AT-07 expired code","ageSeconds":315,"alert":"The code has expired. Please start the registration again to get a new code."}
+{"at":"2026-12-07T18:40:34.721Z","test":"E3 open voting","from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0x86e17370032c5c5690a66fcfa3f9f53204c960d70bd8e0f52cc992cf11f002bd","block":797,"gas":47557}
+{"at":"2026-12-07T18:40:42.382Z","test":"AT-07 otp_codes rows","rows":[{"id":66,"attempts":0,"used":0,"expires_at":"2026-12-07T18:39:42.000Z"},{"id":67,"attempts":5,"used":0,"expires_at":"2026-12-07T18:40:02.000Z"},{"id":68,"attempts":1,"used":1,"expires_at":"2026-12-07T18:41:36.000Z"}]}
+{"at":"2026-12-07T18:41:15.680Z","test":"AT-01 foreign (look-alike) key","outcome":"This voting key is not on the list of verified voters for this election."}
+{"at":"2026-12-07T18:41:19.158Z","test":"AT-01 real key, wrong passphrase","outcome":"That passphrase is wrong."}
+{"at":"2026-12-07T18:41:54.263Z","test":"AT-02 proof for A, body changed to B (browser)","payload":{"sentByPage":"1","sentToServer":"2","nullifier":"204448916355..."},"http":400,"outcome":"The vote could not be verified. Please try again."}
+{"at":"2026-12-07T18:42:13.802Z","test":"AT-02 proof for B, body changed to A (browser)","payload":{"sentByPage":"2","sentToServer":"1","nullifier":"204448916355..."},"http":400,"outcome":"The vote could not be verified. Please try again."}
+{"at":"2026-12-07T18:42:14.604Z","test":"AT-02 VoteCast after both tampered requests","count":0}
+{"at":"2026-12-07T18:42:32.779Z","test":"AT-02 control: untouched vote for A","payload":{"sentByPage":"1","sentToServer":"1","nullifier":"204448916355..."},"http":200,"outcome":"RECEIPT tx 0xd02d124b0aeb4429484a98711490e6e3da206e9874cdcc42b344ecddd54eb616 block 798 nullifier 20444891635554725467939719896119594621778806198387223545441849995102480586320","voteCast":1}
+{"at":"2026-12-07T18:44:25.082Z","test":"PT-03 commitments on chain","members":3,"allPresent":true,"checked":3}
+{"at":"2026-12-07T18:44:25.085Z","test":"PT-03 DB search","tables":6,"rowsScanned":312,"hits":[]}
+{"at":"2026-12-07T18:44:25.087Z","test":"PT-03 server log search","bytes":80744,"hits":0}
+{"at":"2026-12-07T18:44:25.089Z","test":"PT-03 browser localStorage (e3-otp)","keys":{"namvoting.votingKey.42b4ffc96c3d208772c308c831831fe1":["format","version","kdf","iterations","salt","iv","ciphertext","commitment"]}}
+{"at":"2026-12-07T18:48:30.419Z","test":"PT-03 commitments on chain","members":3,"allPresent":true,"checked":3}
+{"at":"2026-12-07T18:48:30.421Z","test":"PT-03 DB search","tables":6,"rowsScanned":312,"hits":[]}
+{"at":"2026-12-07T18:48:30.423Z","test":"PT-03 server log search","bytes":80965,"hits":0}
+{"at":"2026-12-07T18:48:30.424Z","test":"PT-03 browser localStorage (e3-otp)","keys":{"namvoting.votingKey.42b4ffc96c3d208772c308c831831fe1":["format","version","kdf","iterations","salt","iv","ciphertext","commitment"]}}
+{"at":"2026-12-07T18:49:43.064Z","test":"PT-03 commitments on chain","members":3,"allPresent":true,"checked":3}
+{"at":"2026-12-07T18:49:43.088Z","test":"PT-03 DB search","tables":6,"rowsScanned":312,"hits":[]}
+{"at":"2026-12-07T18:49:43.100Z","test":"PT-03 server log search","bytes":81186,"hits":0}
+{"at":"2026-12-07T18:49:43.117Z","test":"PT-03 browser localStorage (e3-otp)","keys":{"namvoting.votingKey.42b4ffc96c3d208772c308c831831fe1":["format","version","kdf","iterations","salt","iv","ciphertext","commitment"]}}

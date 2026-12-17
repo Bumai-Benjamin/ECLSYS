@@ -22,19 +22,37 @@
         <% if (typeof alertMsg != 'undefined' && alertMsg) { %>
           <div class="alert alert-danger" role="alert"><%= alertMsg %></div>
         <% } %>
-        <form method="post" action="/otpverify">
+        <form method="post" action="/otpverify" id="otp-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <input type="hidden" name="identity_commitment" id="identity_commitment" value="">
           <div class="field">
             <label for="otp">Code from the email</label>
             <input type="text" id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
           </div>
+          <fieldset class="field-group">
+            <legend>Protect your voting key</legend>
+            <p class="hint" id="key-hint">Your browser now creates the key you will vote with. Only you hold it: we can't see it or recover it. Choose a passphrase to lock it; you will need it to vote.</p>
+            <div class="field">
+              <label for="key-passphrase">Passphrase (at least 8 characters)</label>
+              <input type="password" id="key-passphrase" autocomplete="new-password" minlength="8" aria-describedby="key-hint" required>
+            </div>
+            <div class="field">
+              <label for="key-passphrase-again">Passphrase again</label>
+              <input type="password" id="key-passphrase-again" autocomplete="new-password" minlength="8" required>
+            </div>
+          </fieldset>
+          <p id="key-error" class="field-error" role="alert" hidden></p>
           <div class="actions">
-            <button type="submit" class="btn btn-primary">Confirm code</button>
+            <button type="submit" class="btn btn-primary" id="otp-submit">Confirm code</button>
           </div>
+          <p id="key-progress" class="progress-line" aria-live="polite"></p>
         </form>
         <p class="switch"><a href="/form">Didn't get the code? Request a new one</a></p>
       </section>
     </main>
   </div>
+  <script src="/js/semaphore.bundle.js"></script>
+  <script src="/js/vote-store.js"></script>
+  <script src="/js/key-setup.js"></script>
 </body>
 </html>

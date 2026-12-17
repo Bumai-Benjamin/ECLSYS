@@ -82,13 +82,19 @@ describe('FE app.js on contract v2', function () {
     expect(APP_JS).to.contain('wallet_switchEthereumChain');
   });
 
+  // ANON-3: votes are not MetaMask transactions any more; the relayer sends them
   it('sends every transaction from App.account', function () {
-    ['addContestant', 'voterRegisteration', 'changeState', 'vote'].forEach(function (fn) {
+    ['addContestant', 'voterRegisteration', 'changeState'].forEach(function (fn) {
       var call = new RegExp('instance\\.' + fn + '\\(([^;]*)\\);');
       var m = call.exec(APP_JS);
       expect(m, fn).to.not.equal(null);
       expect(m[1], fn).to.contain('{ from: App.account }');
     });
+  });
+
+  it('never sends a vote from the voter wallet (ANON-3)', function () {
+    expect(APP_JS).not.to.contain("instance.vote(");
+    expect(APP_JS).to.contain("url: '/api/vote'");
   });
 
   it('changeState reads the phase from the chain (no global counter)', function () {

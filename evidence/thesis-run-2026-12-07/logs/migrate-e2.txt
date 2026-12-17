@@ -1,0 +1,145 @@
+
+> namvoting@1.0.0 migrate
+> truffle migrate --reset
+
+
+Compiling your contracts...
+===========================
+> Compiling @openzeppelin\contracts\access\AccessControl.sol
+> Compiling @openzeppelin\contracts\access\IAccessControl.sol
+> Compiling @openzeppelin\contracts\utils\Context.sol
+> Compiling @openzeppelin\contracts\utils\introspection\ERC165.sol
+> Compiling @openzeppelin\contracts\utils\introspection\IERC165.sol
+> Compiling @semaphore-protocol\contracts\Semaphore.sol
+> Compiling @semaphore-protocol\contracts\base\Constants.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreGroups.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreVerifier.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreVerifierKeyPts.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphore.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphoreGroups.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphoreVerifier.sol
+> Compiling @zk-kit\lean-imt.sol\Constants.sol
+> Compiling @zk-kit\lean-imt.sol\InternalLeanIMT.sol
+> Compiling .\contracts\Migrations.sol
+> Compiling .\contracts\NamVoting.sol
+> Compiling .\contracts\SemaphoreDeps.sol
+> Compiling poseidon-solidity\PoseidonT3.sol
+> Artifacts written to C:\Users\user\Desktop\ECLSYS\build\contracts
+> Compiled successfully using:
+   - solc: 0.8.24+commit.e11b9ed9.Emscripten.clang
+
+
+Starting migrations...
+======================
+> Network name:    'development'
+> Network id:      5777
+> Block gas limit: 6721975 (0x6691b7)
+
+
+1_initial_migration.js
+======================
+
+   Replacing 'Migrations'
+   ----------------------
+   > transaction hash:    0xd1eae28837d61bcc545993b8e5602247699ab3a361dd12c1ec0fca45f6613d4f
+- Blocks: 0            Seconds: 0
+   > Blocks: 0            Seconds: 0
+   > contract address:    0x7F05910b14363f25Ea938A943500EE24288d5C61
+   > block number:        703
+   > block timestamp:     1796599377
+   > account:             0x91764BF74fFa692B225692Cd9a4B334725ed7f20
+   > balance:             70.888888508425929682
+   > gas used:            155222 (0x25e56)
+   > gas price:           2.500000008 gwei
+   > value sent:          0 ETH
+   > total cost:          0.000388055001241776 ETH
+
+- Saving migration to chain.
+   > Saving migration to chain.
+   > Saving artifacts
+   -------------------------------------
+   > Total cost:     0.000388055001241776 ETH
+
+
+2_namVoting.js
+==============
+
+   Replacing 'PoseidonT3'
+   ----------------------
+   > transaction hash:    0xaf23dbfe7d6851a0036aba2125061cec05a7902dc8f463d0b1803ee92e76495f
+- Blocks: 0            Seconds: 0
+   > Blocks: 0            Seconds: 0
+   > contract address:    0x3E73f530D3621F2c820716d1a26DC5dc2004C238
+   > block number:        705
+   > block timestamp:     1796599378
+   > account:             0x91764BF74fFa692B225692Cd9a4B334725ed7f20
+   > balance:             70.879543493396025634
+   > gas used:            3692316 (0x38571c)
+   > gas price:           2.500000008 gwei
+   > value sent:          0 ETH
+   > total cost:          0.009230790029538528 ETH
+
+
+   Linking
+   -------
+   * Contract: Semaphore <--> Library: PoseidonT3 (at address: 0x3E73f530D3621F2c820716d1a26DC5dc2004C238)
+
+   Replacing 'SemaphoreVerifier'
+   -----------------------------
+   > transaction hash:    0x3441a90a8db12c90a222a5d60dde3a20d750c5297ce78b5d9e3c675b9834e27d
+- Blocks: 0            Seconds: 0
+   > Blocks: 0            Seconds: 0
+   > contract address:    0x6619122DA4F848AbfFaD3DBE32976C2b666A90D2
+   > block number:        706
+   > block timestamp:     1796599378
+   > account:             0x91764BF74fFa692B225692Cd9a4B334725ed7f20
+   > balance:             70.87024280336254315
+   > gas used:            3720276 (0x38c454)
+   > gas price:           2.500000009 gwei
+   > value sent:          0 ETH
+   > total cost:          0.009300690033482484 ETH
+
+
+   Replacing 'Semaphore'
+   ---------------------
+   > transaction hash:    0xe13d0ede9214587e13b5665b6e15d33caaf82b7e1cdc74b53cece2a08fb94ef0
+- Blocks: 0            Seconds: 0
+   > Blocks: 0            Seconds: 0
+   > contract address:    0xd736aDE331462403b4858b6Bb3292E99C56D4460
+   > block number:        707
+   > block timestamp:     1796599382
+   > account:             0x91764BF74fFa692B225692Cd9a4B334725ed7f20
+   > balance:             70.86564240334414155
+   > gas used:            1840160 (0x1c1420)
+   > gas price:           2.50000001 gwei
+   > value sent:          0 ETH
+   > total cost:          0.0046004000184016 ETH
+
+
+   Replacing 'NamVoting'
+   ---------------------
+   > transaction hash:    0xbea32f0b005edb1cb079b1971f024470825c52e281c980f5b4550e2d8e2bc68a
+- Blocks: 0            Seconds: 0
+   > Blocks: 0            Seconds: 0
+   > contract address:    0x0CE1e6e52b7b9684D857D34C39fcBbf3694A42e6
+   > block number:        708
+   > block timestamp:     1796599382
+   > account:             0x91764BF74fFa692B225692Cd9a4B334725ed7f20
+   > balance:             70.86172655332847815
+   > gas used:            1566340 (0x17e684)
+   > gas price:           2.50000001 gwei
+   > value sent:          0 ETH
+   > total cost:          0.0039158500156634 ETH
+
+- Saving migration to chain.
+   > Saving migration to chain.
+   > Saving artifacts
+   -------------------------------------
+   > Total cost:     0.027047730097086012 ETH
+
+Summary
+=======
+> Total deployments:   5
+> Final cost:          0.027435785098327788 ETH
+
+

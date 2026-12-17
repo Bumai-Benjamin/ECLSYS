@@ -23,7 +23,17 @@
       <% if (typeof alertMsg != 'undefined' && alertMsg) { %>
         <div class="alert <%= /successfully/i.test(alertMsg) ? 'alert-success' : 'alert-danger' %>" role="alert" id="form-alert"><%= alertMsg %></div>
       <% } %>
-      <section class="panel content-narrow" aria-labelledby="reg-title">
+      <% if (typeof keyCreated != 'undefined' && keyCreated) { %>
+        <section id="key-created" class="panel content-narrow" aria-labelledby="key-title">
+          <h2 id="key-title">Save your voting key</h2>
+          <p>Your voting key is saved in this browser, locked with your passphrase. Download a backup too: you need it to vote from another browser or computer, or if this browser's data is cleared. Nobody, including us, can recover it for you.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="download-key">Download my voting key</button>
+          </div>
+          <p id="key-missing" class="field-error" role="alert" hidden>This browser has no voting key saved. Ask an administrator for help before voting opens.</p>
+        </section>
+      <% } %>
+      <section class="panel content-narrow" aria-labelledby="reg-title"<% if (typeof keyCreated != 'undefined' && keyCreated) { %> hidden<% } %>>
         <h2 id="reg-title">Your details</h2>
         <form action="/registerdata" method="post">
           <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
@@ -57,5 +67,7 @@
   <script src="js/steps.js"></script>
   <script src="js/pending.js"></script>
   <script src="js/app.js"></script>
+  <script src="/js/vote-store.js"></script>
+  <script src="/js/key-setup.js"></script>
 </body>
 </html>

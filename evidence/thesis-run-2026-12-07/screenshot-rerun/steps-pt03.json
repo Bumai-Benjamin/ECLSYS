@@ -1,0 +1,22 @@
+[
+  {
+    "step": "PT-03-a",
+    "actor": "Auditor (browser)",
+    "action": "Open /api/group (read from the chain)",
+    "expected": "The commitments are in the on-chain group",
+    "actual": "All 3 E3 commitments present in members (3 members)",
+    "result": "PASS",
+    "screenshot": "screenshots/PT-03-a_commitments-in-on-chain-group.png",
+    "time": "2026-12-07 18:49:50"
+  },
+  {
+    "step": "PT-03-b",
+    "actor": "Insider (phpMyAdmin)",
+    "action": "Search every table of blockchainvoting for e3-v1's commitment (290385627738...)",
+    "expected": "0 matches",
+    "actual": "0 matches in audit_log / 0 matches in otp_codes / 0 matches in registered_users / 0 matches in registration / 0 matches in schema_migrations / 0 matches in sess",
+    "result": "PASS",
+    "screenshot": "screenshots/PT-03-b_db-search-for-commitment-zero-matches.png",
+    "time": "2026-12-07 18:50:08"
+  }
+]
