@@ -1,0 +1,126 @@
+NAMVOTING (ECLSYS) - TOOLS USED AND REQUIRED
+=============================================
+Blockchain e-voting prototype: Solidity contract on a local Ganache chain,
+Express server (inside lite-server) with EJS and static pages, MySQL for voter
+records, MetaMask for signing, and email OTPs through Nodemailer.
+
+Versions marked "installed" were checked on this machine on 2026-12-06.
+
+
+1. SOFTWARE TO INSTALL ON THE MACHINE
+-------------------------------------
+Tool            Version                  Purpose
+Node.js         18 LTS (installed 18.20.4)   Runtime for the server, scripts and tests.
+                                         Truffle supports Node 14-18 only.
+npm             8.x (installed 8.19.4)   Package manager (comes with Node).
+nvm-windows     any                      Optional; installs and switches Node versions
+                                         (nvm install 18, nvm use 18).
+Truffle         5.11.x (installed 5.11.5)  Compile, migrate and test the contracts.
+                                         Install: npm install -g truffle@5.11.5
+Ganache (UI)    2.7.1                    Local Ethereum chain, RPC on 127.0.0.1:7545,
+                                         network ID 5777.
+XAMPP           any recent               Only MySQL/MariaDB (and phpMyAdmin) are used.
+                                         MySQL on port 3306.
+MetaMask        latest                   Browser wallet extension. Install only from
+                                         https://metamask.io (fake copies steal keys).
+Git             any                      Source control.
+Web browser     Chrome / Edge / Firefox  Runs the voter and admin pages with MetaMask.
+SMTP account    e.g. Gmail app password  Sends OTP emails (configured in .env; use an
+                                         app password, never the real password).
+
+Not used: Redis. Sessions, OTPs and other short-lived state are kept in MySQL.
+
+
+2. SOLIDITY / CONTRACT TOOLCHAIN
+--------------------------------
+Solidity compiler       0.8.24 (set in truffle-config.js)
+@openzeppelin/contracts 5.0.2    AccessControl base for NamVoting roles
+Contracts               contracts/NamVoting.sol, contracts/Migrations.sol
+Build output            build/contracts/*.json
+
+
+3. NODE PACKAGES - RUNTIME (package.json "dependencies")
+--------------------------------------------------------
+express                ^4.17.1    Web server and routing
+ejs                    ^3.1.6     Server-side page templates
+body-parser            ^1.19.0    Form and JSON request bodies
+express-session        ^1.17.1    Login sessions
+express-mysql-session  ^3.0.3     Stores sessions in MySQL
+express-rate-limit     ^8.7.3     Request rate limiting
+helmet                 ^8.3.0     Security headers / CSP
+mysql                  ^2.18.1    MySQL driver
+bcryptjs               ^2.4.3     Password hashing (bcrypt, cost 12)
+md5                    ^2.3.0     Reads old MD5 password hashes (upgraded on login)
+nodemailer             ^10.6.1    Sends OTP emails
+dotenv                 ^16.6.1    Loads settings from .env
+web3                   ^4.0.3     Talks to Ganache from the server
+get-age                ^1.0.1     Age calculation from date of birth
+nodemon                ^2.0.7     Auto-restart during development
+@openzeppelin/contracts 5.0.2     (see section 2)
+@semaphore-protocol/core ^4.14.5  Added 2026-12-06; used only by scripts/get-proof.js
+
+
+4. NODE PACKAGES - DEVELOPMENT AND TEST ("devDependencies")
+-----------------------------------------------------------
+lite-server            ^2.6.0     Dev web server (npm start / npm run dev), Browsersync
+                                  UI on port 3001
+mocha                  ^10.8.2    API test runner (npm run test:api)
+chai                   ^4.5.0     Assertions
+supertest              ^7.3.1     HTTP testing of the Express app
+ganache-cli            6.12.2     Command-line Ganache used by tests
+solidity-coverage      0.7.22     Contract coverage (npm run coverage)
+
+
+5. FRONT-END LIBRARIES (shipped in src/)
+----------------------------------------
+Material Dashboard 2.1.2   CSS theme (src/assets)
+jQuery                     src/assets/js/core/jquery.min.js
+web3.min.js                Browser web3 (src/js/web3.min.js)
+truffle-contract.js        Contract helper (src/js/truffle-contract.js)
+Roboto font                Loaded from Google Fonts
+
+
+6. PORTS USED
+-------------
+3000   Application (lite-server)
+3001   Browsersync UI
+3306   MySQL
+7545   Ganache RPC
+80     Apache / phpMyAdmin (only if you use phpMyAdmin)
+
+
+7. CONFIGURATION (.env, see .env.example)
+-----------------------------------------
+DB_HOST, DB_NAME, DB_USER, DB_PASS      Application database account
+DB_ADMIN_USER, DB_ADMIN_PASS            Migration / test-reset account
+GANACHE_RPC                             Chain URL (default http://127.0.0.1:7545)
+SESSION_SECRET, OTP_PEPPER              Long random strings
+SMTP_*, MAIL_FROM                       OTP email account
+REGISTRAR_ADDRESS, RELAYER_ADDRESS      Optional; default to Ganache accounts 1 and 2
+Keep .env out of version control and out of shared documents.
+
+
+8. COMMON COMMANDS (package.json scripts)
+-----------------------------------------
+npm install               Install packages
+npm start / npm run dev   Run the app on http://localhost:3000
+npm run migrate           truffle migrate --reset (deploys the contract)
+npm run db:migrate        Apply SQL migrations in db/migrations
+npm run db:create-user    Create the least-privilege DB user
+npm run seed:admin        Create the admin account
+npm run db:reset-test     Reset the test database
+npm run mail:test         Send a test OTP email
+npm test                  API tests, then contract tests
+npm run test:api          Mocha API tests only
+npm run test:contracts    truffle test
+npm run test:integration  Integration tests
+npm run coverage          Contract coverage
+
+
+9. OPTIONAL / ONE-OFF TOOLS
+---------------------------
+scripts/get-proof.js    Reads a Semaphore zero-knowledge vote proof from the chain.
+                        Needs @semaphore-protocol/core (installed) and a Semaphore
+                        version of the contract (NOT deployed; the current NamVoting
+                        is the plain version).
+phpMyAdmin              http://localhost/phpmyadmin (needs Apache started in XAMPP).

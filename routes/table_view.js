@@ -77,10 +77,14 @@ router.get('/table_view', auth.requireAdmin, async function(req, res, next) {
       "SELECT actor_reg_id, detail, created_at FROM audit_log WHERE action = 'chain_db_mismatch' ORDER BY id DESC");
     var failed = await query(
       "SELECT actor_reg_id, detail, created_at FROM audit_log WHERE action = 'chain_register_failed' ORDER BY id DESC");
+    // every account on the system, registered or not; never selects password hashes
+    var users = await query(
+      'SELECT reg_id, id_number, first_name, last_name, email_address, gender, Dob, role, Is_registered, account_address ' +
+      'FROM registration ORDER BY reg_id');
     var statuses = await onChainStatus(req.app.locals.chain, data);
     mismatches = mismatches.concat(await minedDespiteFailure(req.app.locals.chain, failed, data));
     data.forEach(function (row, i) { row.onChain = statuses[i]; });
-    res.render('adminVoterReg', { title: 'Registered Users List', userData: data, mismatches: mismatches });
+    res.render('adminVoterReg', { title: 'Registered Users List', userData: data, users: users, mismatches: mismatches });
   } catch (err) {
     // SEC-7: hand errors to the central handler; throwing here crashed the server
     next(err);

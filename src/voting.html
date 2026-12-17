@@ -27,6 +27,19 @@
         <fieldset id="ballot" class="ballot">
           <legend>Choose one candidate</legend>
         </fieldset>
+        <fieldset class="field-group" id="voting-key">
+          <legend>Your voting key</legend>
+          <p class="hint" id="key-saved" hidden>Your voting key is saved in this browser.</p>
+          <div class="field" id="key-file-field" hidden>
+            <label for="key-file">Voting key backup file</label>
+            <input type="file" id="key-file" accept=".json,application/json" aria-describedby="key-file-hint">
+            <span class="hint" id="key-file-hint">The file you downloaded when you registered (ecn-evote-voting-key.json).</span>
+          </div>
+          <div class="field">
+            <label for="key-passphrase">Passphrase</label>
+            <input type="password" id="key-passphrase" autocomplete="current-password">
+          </div>
+        </fieldset>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="review-vote" disabled>Review my vote</button>
         </div>
@@ -40,14 +53,16 @@
           <dd><code id="receipt-tx" tabindex="0"></code></dd>
           <dt>Block</dt>
           <dd id="receipt-block"></dd>
+          <dt>Receipt number (nullifier)</dt>
+          <dd><code id="receipt-nullifier" class="full-hash" tabindex="0"></code></dd>
         </dl>
-        <p>You can check that your vote was counted on the <a href="/audit">audit page</a>.</p>
-        <p>Your choice is not stored next to your name. In this version a vote is cast from your registered wallet, so someone who can see both the blockchain and the voter register could link the two.</p>
+        <p>You can check that your vote was counted on the <a href="/audit">audit page</a>: open it in this browser and your vote is highlighted. Elsewhere, look for your receipt number.</p>
+        <p>Your vote is anonymous. It was sent by the election server, not your wallet, and it proves only that a verified voter cast it. Nobody, including the election staff, can tell from the blockchain or the voter register which vote is yours.</p>
       </section>
 
       <section id="already-voted" class="panel" aria-labelledby="voted-title" hidden>
         <h2 id="voted-title">You have voted</h2>
-        <p>Thank you. Each wallet can vote once. The totals appear on the <a href="/result">Results</a> page when voting closes.</p>
+        <p>Thank you. Each voting key can vote once. The totals appear on the <a href="/result">Results</a> page when voting closes.</p>
       </section>
     </main>
   </div>
@@ -68,6 +83,8 @@
   <script src="js/wallet-status.js"></script>
   <script src="js/steps.js"></script>
   <script src="js/pending.js"></script>
+  <script src="js/semaphore.bundle.js"></script>
+  <script src="js/vote-store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

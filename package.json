@@ -19,12 +19,15 @@
     "db:reset-test": "node scripts/db-reset-test.js",
     "db:create-user": "node scripts/create-db-user.js",
     "seed:admin": "node scripts/seed-admin.js",
-    "mail:test": "node scripts/mail-test.js"
+    "mail:test": "node scripts/mail-test.js",
+    "build:anon": "esbuild lib/browser/voting-key.js --bundle --platform=browser --format=iife --global-name=VotingKey --minify --legal-comments=external --outfile=src/js/semaphore.bundle.js",
+    "proof": "node scripts/get-proof.js"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "chai": "^4.5.0",
+    "esbuild": "0.24.2",
     "ganache-cli": "6.12.2",
     "lite-server": "^2.6.0",
     "mocha": "^10.8.2",
@@ -33,6 +36,8 @@
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2",
+    "@semaphore-protocol/contracts": "4.14.5",
+    "@semaphore-protocol/core": "^4.14.5",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.19.0",
     "dotenv": "^16.6.1",

@@ -20,6 +20,7 @@ var Tableview = require('./routes/table_view');
 var AuditPage = require('./routes/audit');
 var ResultsData = require('./routes/results');
 var MeRoute = require('./routes/me');
+var VoteApi = require('./routes/vote-api');
 
 // SEC-11: scripts only from this site. Stylesheets and fonts may come from the
 // CDNs the pages already use; MetaMask's fallback provider talks to Ganache.
@@ -28,7 +29,9 @@ var CSP = {
   useDefaults: false,
   directives: {
     defaultSrc: ["'self'"],
-    scriptSrc: ["'self'"],
+    // ANON-2: the proof is made with WebAssembly, in worker threads
+    scriptSrc: ["'self'", "'wasm-unsafe-eval'"],
+    workerSrc: ["'self'", 'blob:'],
     styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://maxcdn.bootstrapcdn.com', 'https://use.fontawesome.com'],
     fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://maxcdn.bootstrapcdn.com', 'https://use.fontawesome.com'],
     imgSrc: ["'self'", 'data:'],
@@ -90,6 +93,7 @@ function createApp(options) {
   app.use('/', AuditPage);   // INT-4: signed-in accounts
   app.use('/', ResultsData); // public totals once voting is closed
   app.use('/', MeRoute);     // UI-1: who is signed in (no personal data)
+  app.use('/', VoteApi);     // ANON-2/3: anonymous votes through the relayer
 
   // The old voting area moved to /voting
   app.get('/vote_area', auth.requireLogin, function (req, res) { res.redirect(301, '/voting'); });

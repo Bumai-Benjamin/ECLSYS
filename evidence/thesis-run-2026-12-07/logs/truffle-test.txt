@@ -1,0 +1,69 @@
+Using network 'development'.
+
+
+Compiling your contracts...
+===========================
+> Compiling @openzeppelin\contracts\access\AccessControl.sol
+> Compiling @openzeppelin\contracts\access\IAccessControl.sol
+> Compiling @openzeppelin\contracts\utils\Context.sol
+> Compiling @openzeppelin\contracts\utils\introspection\ERC165.sol
+> Compiling @openzeppelin\contracts\utils\introspection\IERC165.sol
+> Compiling @semaphore-protocol\contracts\Semaphore.sol
+> Compiling @semaphore-protocol\contracts\base\Constants.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreGroups.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreVerifier.sol
+> Compiling @semaphore-protocol\contracts\base\SemaphoreVerifierKeyPts.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphore.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphoreGroups.sol
+> Compiling @semaphore-protocol\contracts\interfaces\ISemaphoreVerifier.sol
+> Compiling @zk-kit\lean-imt.sol\Constants.sol
+> Compiling @zk-kit\lean-imt.sol\InternalLeanIMT.sol
+> Compiling .\contracts\Migrations.sol
+> Compiling .\contracts\NamVoting.sol
+> Compiling .\contracts\SemaphoreDeps.sol
+> Compiling poseidon-solidity\PoseidonT3.sol
+> Artifacts written to C:\Users\user\AppData\Local\Temp\test--9956-SCGX5zS4NEkI
+> Compiled successfully using:
+   - solc: 0.8.24+commit.e11b9ed9.Emscripten.clang
+
+[0m[0m
+[0m  Contract: NamVoting[0m
+  [32m  ✔[0m[90m deployer has ADMIN_ROLE; accounts[1] has REGISTRAR_ROLE[0m[31m (135ms)[0m
+  [32m  ✔[0m[90m a non-admin addContestant reverts AccessControlUnauthorizedAccount[0m[33m (52ms)[0m
+  [32m  ✔[0m[90m addContestant emits ContestantAdded and increments contestantsCount[0m[31m (189ms)[0m
+  [32m  ✔[0m[90m addContestant in voting reverts WrongPhase[0m[31m (103ms)[0m
+  [32m  ✔[0m[90m the registrar can voterRegisteration, emitting VoterRegistered[0m[33m (61ms)[0m
+  [32m  ✔[0m[90m the admin can also register a voter[0m[33m (67ms)[0m
+  [32m  ✔[0m[90m a voter cannot register themselves[0m
+  [32m  ✔[0m[90m registering twice reverts AlreadyRegistered[0m[31m (165ms)[0m
+  [32m  ✔[0m[90m registering during voting reverts WrongPhase[0m[31m (84ms)[0m
+  [32m  ✔[0m[90m a batch of 3 registers all 3[0m[31m (115ms)[0m
+  [32m  ✔[0m[90m a non-registrar batch reverts[0m
+  [32m  ✔[0m[90m changeState(2) from reg reverts InvalidPhaseChange[0m
+  [32m  ✔[0m[90m changeState(0) from voting reverts InvalidPhaseChange[0m[31m (81ms)[0m
+  [32m  ✔[0m[90m a non-admin changeState reverts[0m
+  [32m  ✔[0m[90m changeState emits PhaseChanged[0m[33m (57ms)[0m
+  [32m  ✔[0m[90m deploying creates a voter group that the contract administers[0m[33m (43ms)[0m
+  [32m  ✔[0m[90m the registrar can addVoter; the commitment joins the group[0m[31m (452ms)[0m
+  [32m  ✔[0m[90m VoterAdded carries no commitment and no address[0m[31m (375ms)[0m
+  [32m  ✔[0m[90m a voter or outsider cannot add themselves to the group[0m[31m (240ms)[0m
+  [32m  ✔[0m[90m nobody but NamVoting can add members to its group directly[0m[31m (1648ms)[0m
+  [32m  ✔[0m[90m adding the same commitment twice reverts[0m[31m (259ms)[0m
+  [32m  ✔[0m[90m addVoter during voting reverts WrongPhase[0m[31m (4175ms)[0m
+  [32m  ✔[0m[90m vote(id) always reverts AnonymousVotingOnly, even for a registered wallet[0m[31m (564ms)[0m
+  [32m  ✔[0m[90m expectRevert tells custom errors apart[0m[31m (726ms)[0m
+  [32m  ✔[0m[90m a group member's proof sent by the relayer counts, and VoteCast has no address[0m[31m (23673ms)[0m
+  [32m  ✔[0m[90m a proof from an identity outside the group reverts[0m[31m (8678ms)[0m
+  [32m  ✔[0m[90m a tampered proof (contestant changed) reverts InvalidProof[0m[31m (12962ms)[0m
+  [32m  ✔[0m[90m reusing a nullifier reverts, even for another contestant[0m[31m (23998ms)[0m
+  [32m  ✔[0m[90m a proof made for another election reverts WrongElection[0m[31m (8506ms)[0m
+  [32m  ✔[0m[90m castVote during reg reverts WrongPhase[0m[31m (5467ms)[0m
+  [32m  ✔[0m[90m castVote for contestant 0 or count+1 reverts InvalidContestant[0m[31m (7590ms)[0m
+  [32m  ✔[0m[90m during voting the counts stay hidden; after done, results() shows them[0m[31m (52841ms)[0m
+  [32m  ✔[0m[90m contestants(id) for an unknown id reverts InvalidContestant[0m
+  [32m  ✔[0m[90m voters(addr) returns exactly 2 fields[0m[33m (65ms)[0m
+
+
+[92m [0m[32m 34 passing[0m[90m (3m)[0m
+
+EXIT 0

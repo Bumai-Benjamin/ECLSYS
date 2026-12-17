@@ -88,6 +88,25 @@ describe('INT-4 audit page', function () {
     expect(res.text).not.to.contain('WARNING');
   });
 
+  // E2E run 2, D-5: the re-count table and the event list showed who was
+  // winning while voting was open.
+  it('shows no per-candidate counts or vote choices during voting', async function () {
+    var data = auditData(1, null);
+    data.events[3].args.nullifier = '111';
+    var res = await getAudit(chainWith(data));
+    expect(res.text).not.to.contain('Re-count</th>');
+    expect(res.text).not.to.contain('Vote cast for');
+    expect(res.text).not.to.contain('contestantId');
+    expect(res.text).to.contain('data-nullifier="111"');
+    expect(res.text.match(/"What happened">Vote cast\s/g) || []).to.have.length(3);
+  });
+
+  it('shows the vote choices once voting is closed', async function () {
+    var res = await getAudit(chainWith(auditData(2, [2, 1])));
+    expect(res.text).to.contain('Re-count</th>');
+    expect(res.text).to.contain('Vote cast for Alice Nangolo (#1)');
+  });
+
   it('returns 503 with the ChainUnavailableError message when the chain is down', async function () {
     var res = await getAudit(fakes.fakeChain({ unavailable: true }));
     expect(res.status).to.equal(503);

@@ -1,0 +1,17 @@
+Database is connected successfully !
+SETUP {"contract":"0x08A7516e6235c52EF8D18939a0779694E13f8ca3","semaphore":"0x5212210CA4BC7fEefC24b1ff870aA5A55b37aFDb","electionId":"49403244271509698818328065884329374518903540899","machine":{"cpu":"Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz","cores":4,"ramGB":8,"os":"Windows_NT 10.0.19045","node":"v18.20
+FT-06 Reg->Done skip {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","ok":false,"revert":"InvalidPhaseChange(0, 2)"}
+AT-07 expiry code issued {"voter":"e1-otp@example.test","status":200,"issuedAt":"2026-12-06T22:36:49.889Z"}
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:12618:11
+    at async Client.request (C:\Users\user\Desktop\ECLSYS\scripts\thesis\lib.js:91:13)
+    at async Object.registerToVote (C:\Users\user\Desktop\ECLSYS\scripts\thesis\voter.js:81:7)
+    at async Object.reg (C:\Users\user\Desktop\ECLSYS\scripts\thesis\e1.js:93:15) {
+  cause: Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:217:20) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
+EXIT 1

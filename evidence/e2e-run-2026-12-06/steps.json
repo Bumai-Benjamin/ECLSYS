@@ -1,0 +1,100 @@
+[
+  {
+    "step": "1.1",
+    "desc": "admin login page",
+    "actor": "Admin",
+    "action": "Open http://localhost:3000/adlogin",
+    "expected": "Administrator sign-in form is shown",
+    "actual": "Election administrator sign-in form shown with email, password and Sign in button",
+    "result": "PASS",
+    "time": "2026-12-06 15:09:38",
+    "screenshot": "screenshots/1.1_admin-login-page.png"
+  },
+  {
+    "step": "1.2",
+    "desc": "admin signed in",
+    "actor": "Admin (admin1@example.com)",
+    "action": "Enter admin email and password, press Sign in",
+    "expected": "Admin area opens; MetaMask connected to the admin wallet",
+    "actual": "Redirected to Add candidate; banner shows Connected: 0x9176...7f20; phase badge Registration",
+    "result": "PASS",
+    "time": "2026-12-06 15:11:03",
+    "screenshot": "screenshots/1.2_admin-signed-in.png"
+  },
+  {
+    "step": "1.3",
+    "desc": "current phase registration",
+    "actor": "Admin",
+    "action": "Open Election phase (/changePhase)",
+    "expected": "Phase controls show the current phase",
+    "actual": "Current phase: Registration; Open voting button offered",
+    "result": "PASS",
+    "time": "2026-12-06 15:11:05",
+    "screenshot": "screenshots/1.3_current-phase-registration.png"
+  },
+  {
+    "step": "2.1.1",
+    "desc": "voter1 login page",
+    "actor": "Voter 1 (testvoter01)",
+    "action": "Admin logs out; open http://localhost:3000/login",
+    "expected": "Voter sign-in form is shown",
+    "actual": "Sign in to vote form shown",
+    "result": "PASS",
+    "time": "2026-12-06 15:13:38",
+    "screenshot": "screenshots/2.1.1_voter1-login-page.png"
+  },
+  {
+    "step": "2.1.2",
+    "desc": "voter1 dashboard",
+    "actor": "Voter 1 (testvoter01)",
+    "action": "Sign in with test credentials",
+    "expected": "Voter dashboard opens showing progress steps",
+    "actual": "How voting works dashboard: Account Done, next step Verify wallet",
+    "result": "PASS",
+    "time": "2026-12-06 15:13:54",
+    "screenshot": "screenshots/2.1.2_voter1-dashboard.png"
+  },
+  {
+    "step": "4.1.1",
+    "desc": "vote attempt during registration",
+    "actor": "Voter 1 (testvoter01)",
+    "action": "Open the Voting page while the election is in Registration",
+    "expected": "No ballot is offered; a clear message says voting is not open",
+    "actual": "Ballot not shown; message: Registration is open. Voting has not started yet.",
+    "result": "PASS",
+    "time": "2026-12-06 15:15:09",
+    "screenshot": "screenshots/4.1.1_vote-attempt-during-registration.png"
+  },
+  {
+    "step": "4.1.2",
+    "desc": "contract rejects vote during registration",
+    "actor": "Tester (direct contract call)",
+    "action": "eth_call vote(1) from registered wallet 0x269c...De60F while phase = Registration",
+    "expected": "Contract reverts; the UI check cannot be bypassed",
+    "actual": "Reverted with WrongPhase(expected=1 Voting, actual=0 Registration)",
+    "result": "PASS",
+    "time": "2026-12-06 15:16:06"
+  },
+  {
+    "step": "2.1.3",
+    "desc": "voter1 registration form",
+    "actor": "Voter 1 (testvoter01)",
+    "action": "Open Voter registration (/form) during Registration phase",
+    "expected": "Registration form with ID number and wallet button is offered",
+    "actual": "Form shown: Namibian ID number field and Use my MetaMask wallet button",
+    "result": "PASS",
+    "time": "2026-12-06 15:16:32",
+    "screenshot": "screenshots/2.1.3_voter1-registration-form.png"
+  },
+  {
+    "step": "4.3.1",
+    "desc": "register with wallet already in use",
+    "actor": "Voter 1 (testvoter01)",
+    "action": "Submit voter registration while MetaMask is on 0x9176...7f20, a wallet already registered to another voter",
+    "expected": "Registration refused; no OTP sent; wallet not attached",
+    "actual": "Refused with: That wallet address is already registered to another voter.",
+    "result": "PASS",
+    "time": "2026-12-06 15:24:18",
+    "screenshot": "screenshots/4.3.1_register-with-wallet-already-in-use.png"
+  }
+]

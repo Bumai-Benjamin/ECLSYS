@@ -1,0 +1,106 @@
+anon-registration.test.js: 9 passing   
+anon-vote-api.test.js: 5 passing 6 failing  
+    1) a well-formed proof is relayed without a login, and the receipt comes back
+    2) only the proof fields reach the chain
+    3) the same nullifier twice: 400 already-voted
+    4) a malformed proof is refused before the chain is called
+    5) chain down: 503 with the plain message
+    6) an unexpected error logs only its kind, never the proof
+
+  ANON-3 cleanProof
+    ✔ keeps exactly the six fields
+    ✔ refuses values above 2^256 - 1
+
+
+  5 passing (767ms)
+--
+  1) ANON-2/3 vote API
+       a well-formed proof is relayed without a login, and the receipt comes back:
+     TypeError: Cannot read properties of null (reading 'address')
+      at Test.formatServerUrl (node_modules\supertest\lib\test.js:128:21)
+      at dispatch (node_modules\supertest\lib\test.js:240:27)
+      at Test.end (node_modules\supertest\lib\test.js:263:7)
+      at C:\Users\user\Desktop\ECLSYS\node_modules\superagent\lib\request-base.js:268:12
+      at new Promise (<anonymous>)
+      at RequestBase.then (node_modules\superagent\lib\request-base.js:250:31)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+  2) ANON-2/3 vote API
+       only the proof fields reach the chain:
+anon-voting-key.test.js: 6 passing   
+fe-errors.test.js: 19 passing   
+int01-registration.test.js: 6 passing   
+int02-chain-config.test.js: 11 passing   
+int02-chain-rpc.test.js: 6 passing   
+int03-table-view.test.js: 7 passing   
+int04-audit.test.js: 12 passing   
+mail.test.js: 12 passing   
+sec01-roles.test.js: 7 passing   
+sec02-guards.test.js: 45 passing   
+sec03-passwords.test.js: 8 passing   
+sec04-otp.test.js: 13 passing   
+sec05-sessions.test.js: 11 passing   
+sec06-registration.test.js: 22 passing   
+sec07-errors.test.js: 9 passing   
+sec08-xss.test.js: 10 passing   
+sec09-csrf.test.js: 13 passing   
+sec10-limits.test.js: 5 passing 4 failing  
+    1) locks an account after 10 failed logins even from fresh agents
+    2) the lockout is per account, not per IP
+    3) a successful login does not count toward lockout
+    4) email case does not get around the lockout
+
+
+  5 passing (1m)
+  4 failing
+
+  1) SEC-10 rate limits and lockout
+       locks an account after 10 failed logins even from fresh agents:
+     Error: Timeout of 15000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (C:\Users\user\Desktop\ECLSYS\test\api\sec10-limits.test.js)
+      at listOnTimeout (node:internal/timers:569:17)
+      at process.processTimers (node:internal/timers:512:7)
+
+  2) SEC-10 rate limits and lockout
+       the lockout is per account, not per IP:
+     Error: Timeout of 15000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (C:\Users\user\Desktop\ECLSYS\test\api\sec10-limits.test.js)
+      at listOnTimeout (node:internal/timers:569:17)
+      at process.processTimers (node:internal/timers:512:7)
+
+  3) SEC-10 rate limits and lockout
+sec11-headers.test.js: 4 passing 1 failing  
+    1) sends CSP and helmet headers
+    ✔ sends the headers on static pages too (196ms)
+    ✔ pages load no remote scripts (85ms)
+    ✔ pages have no inline script blocks (69ms)
+    ✔ the remote stylesheets and fonts the pages use are allowed by the CSP (201ms)
+
+
+  4 passing (1s)
+  1 failing
+
+  1) SEC-11 security headers
+       sends CSP and helmet headers:
+
+      AssertionError: expected 'script-src \'self\' \'wasm-unsafe-eva…' to equal 'script-src \'self\''
+      + expected - actual
+
+      -script-src 'self' 'wasm-unsafe-eval'
+      +script-src 'self'
+      
+      at Context.<anonymous> (test\api\sec11-headers.test.js:26:45)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+sec12-dbuser.test.js: 8 passing   
+smoke.test.js: 2 passing   
+ui-audit-fixes.test.js: 28 passing   
+ui-candidate-form.test.js: 7 passing   
+ui-me.test.js: 5 passing   
+ui-pages.test.js: 24 passing   
+ui-pending.test.js: 4 passing  6 pending 
+ui-receipt.test.js: 5 passing   
+ui-redesign.test.js: 22 passing   
+ui-shell.test.js: 9 passing   
+ui-steps.test.js: 15 passing   
+ui-templates.test.js: 12 passing   
+ui-vote-store.test.js: 5 passing   
+ui-wallet-status.test.js: 14 passing   
+DONE

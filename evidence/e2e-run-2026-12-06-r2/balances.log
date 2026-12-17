@@ -1,0 +1,11 @@
+{"time":"2026-12-06T19:30:40.811Z","block":452,"phase":0,"candidates":0,"voters":3,"admin":"71.242492466694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T19:38:14.696Z","block":452,"phase":0,"candidates":0,"voters":3,"admin":"71.242492466694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T19:47:17.389Z","block":453,"phase":0,"candidates":1,"voters":3,"admin":"71.239184626694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T19:52:31.899Z","block":454,"phase":0,"candidates":2,"voters":3,"admin":"71.236218546694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T19:55:47.287Z","block":455,"phase":0,"candidates":3,"voters":3,"admin":"71.233252946694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T20:03:54.883Z","block":456,"phase":1,"candidates":3,"voters":3,"admin":"71.232301806694970243","registrar":"9.98849416","relayer":"10"}
+{"time":"2026-12-06T20:24:12.692Z","block":457,"phase":1,"candidates":3,"voters":3,"admin":"71.232301806694970243","registrar":"9.98849416","relayer":"9.99366408"}
+{"time":"2026-12-06T20:29:37.102Z","block":458,"phase":1,"candidates":3,"voters":3,"admin":"71.232301806694970243","registrar":"9.98849416","relayer":"9.98732816"}
+{"time":"2026-12-06T20:32:27.958Z","block":459,"phase":1,"candidates":3,"voters":3,"admin":"71.232301806694970243","registrar":"9.98849416","relayer":"9.98099224"}
+{"time":"2026-12-06T20:36:53.531Z","block":460,"phase":2,"candidates":3,"voters":3,"admin":"71.231692666694970243","registrar":"9.98849416","relayer":"9.98099224"}
+{"time":"2026-12-06T20:40:29.443Z","block":460,"phase":2,"candidates":3,"voters":3,"admin":"71.231692666694970243","registrar":"9.98849416","relayer":"9.98099224"}

@@ -1,0 +1,66 @@
+Database is connected successfully !
+FT-09 vote e1-v2 {"status":200,"body":{"txHash":"0x08c50ccb37ee01f7864b9ef1d70ab0cb43ad79d0089b9656e0891dcd5c2a7e47","blockNumber":659,"status":1,"nullifier":"8530574678326411668472844929788538195067732642113432764136781334535681636500"},"timing":{"groupMs":304,"proofMs":8851,"relayMs":12250},"sentAt":"2026-12-06T23
+FT-03 replay identical proof {"status":400,"body":{"error":"already-voted","message":"This voting key has already voted in this election."}}
+FT-03 second proof, other candidate {"status":400,"body":{"error":"already-voted","message":"This voting key has already voted in this election."},"sameNullifier":true}
+FT-03 direct castVote replay (eth_call from relayer) {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"Semaphore__YouAreUsingTheSameNullifierTwice()"}
+FT-04 body tampered A->B {"status":400,"body":{"error":"invalid-proof","message":"The vote could not be verified. Please try again."},"sentMessage":"2"}
+FT-09 vote e1-v3 {"status":200,"body":{"txHash":"0x51f3a9955d10f9c1f7a78532ca7306f77de5c5a83d4cff0574d4222ca2203fb0","blockNumber":660,"status":1,"nullifier":"16054052204597278747055856391857695523548524314859199319460417411073293019577"},"timing":{"groupMs":264,"proofMs":4567,"relayMs":13821},"sentAt":"2026-12-06T2
+AT-02 body tampered B->A {"status":400,"body":{"error":"invalid-proof","message":"The vote could not be verified. Please try again."}}
+FT-04 relayer swaps the candidate (eth_call from relayer) {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"Semaphore__InvalidProof()"}
+FT-04 swapped candidate sent on-chain (acct 1) {"from":"0x216397258773E4Dd98976fa878765D1aC0D7aF75","mode":"sent","ok":false,"revert":"Semaphore__InvalidProof()"}
+FT-09 vote e1-v4 {"status":200,"body":{"txHash":"0x03786e5c668fcc321b0f0f490bb0f40631d64abd8c056b5fa6c40c93a297c9b3","blockNumber":662,"status":1,"nullifier":"19465293606408533904509772115723958871873198335376428548721071712520809202335"},"timing":{"groupMs":247,"proofMs":4454,"relayMs":13726},"sentAt":"2026-12-06T2
+FT-08 castVote valid proof from acct 0 (call only) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"eth_call","ok":true}
+FT-08 castVote valid proof from acct 1 (call only) {"from":"0x216397258773E4Dd98976fa878765D1aC0D7aF75","mode":"eth_call","ok":true}
+FT-08 castVote valid proof from acct 3 (call only) {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"eth_call","ok":true}
+FT-08 castVote valid proof from acct 4 (call only) {"from":"0xAc3D7cEF31771459560F9e67da2732bD6e2664d8","mode":"eth_call","ok":true}
+FT-08 castVote valid proof from registrar (call only) {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":true}
+FT-08 castVote valid proof sent by acct 3 (not relayer) {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":true,"tx":"0x3d633c3361297bfffa8ab98e488c8fc35136568804e1f953cb88affe3615a673","block":663,"gas":299708}
+FT-01 non-member identity via /api/vote {"status":400,"body":{"error":"not-a-voter","message":"This voting key is not on the list of verified voters."}}
+FT-01 non-member direct castVote (eth_call from relayer) {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"Semaphore__MerkleTreeRootIsNotPartOfTheGroup()"}
+PT-06 wrong election id {"status":400,"body":{"error":"wrong-election","message":"This vote was made for a different election. Reload the page and try again."}}
+PT-06 wrong election id direct (eth_call from relayer) {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"WrongElection(49403244271509698818328065884329374518903540900)"}
+PT-06 reused nullifier (no session, fresh client) {"status":400,"body":{"error":"already-voted","message":"This voting key has already voted in this election."}}
+PT-06 extra: contestant 3 does not exist {"status":400,"body":{"error":"invalid-contestant","message":"That candidate is not on the ballot."}}
+InvalidResponseError: Returned error: VM Exception while processing transaction: invalid opcode
+    at Web3RequestManager._processJsonRpcResponse (C:\Users\user\Desktop\ECLSYS\node_modules\web3-core\lib\commonjs\web3_request_manager.js:258:23)
+    at Web3RequestManager.<anonymous> (C:\Users\user\Desktop\ECLSYS\node_modules\web3-core\lib\commonjs\web3_request_manager.js:156:29)
+    at Generator.next (<anonymous>)
+    at fulfilled (C:\Users\user\Desktop\ECLSYS\node_modules\web3-core\lib\commonjs\web3_request_manager.js:21:58)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  cause: {
+    message: 'VM Exception while processing transaction: invalid opcode',
+    stack: 'RuntimeError: VM Exception while processing transaction: invalid opcode\n' +
+      '    at LegacyTransaction.fillFromResult (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\dist\\node\\1.js:2:12745)\n' +
+      '    at Miner.<anonymous> (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\dist\\node\\1.js:2:36703)\n' +
+      '    at async Miner.<anonymous> (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\dist\\node\\1.js:2:35116)\n' +
+      '    at async Miner.mine (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\dist\\node\\1.js:2:39680)\n' +
+      '    at async Blockchain.mine (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\dist\\node\\1.js:2:60063)\n' +
+      '    at async Promise.all (index 0)\n' +
+      '    at async TransactionPool.emit (C:\\Program Files\\WindowsApps\\GanacheUI_2.7.1.0_x64__rb4352f0jd4m2\\app\\resources\\static\\node\\node_modules\\ganache\\node_modules\\emittery\\index.js:303:3)',
+    code: -32000,
+    name: 'RuntimeError',
+    data: {
+      hash: '0x05d575d8d574ba81e3346a8c093d8b6cf327573aaba7569c231e1d91062d6d26',
+      programCounter: 83,
+      result: '0x05d575d8d574ba81e3346a8c093d8b6cf327573aaba7569c231e1d91062d6d26',
+      reason: null,
+      message: 'invalid opcode'
+    }
+  },
+  code: 101,
+  data: {
+    hash: '0x05d575d8d574ba81e3346a8c093d8b6cf327573aaba7569c231e1d91062d6d26',
+    programCounter: 83,
+    result: '0x05d575d8d574ba81e3346a8c093d8b6cf327573aaba7569c231e1d91062d6d26',
+    reason: null,
+    message: 'invalid opcode'
+  },
+  statusCode: undefined,
+  request: {
+    jsonrpc: '2.0',
+    id: 'a730e908-ea1b-4e0b-aa24-9241ef51bb60',
+    method: 'eth_sendTransaction',
+    params: [ [Object] ]
+  }
+}
+EXIT 1

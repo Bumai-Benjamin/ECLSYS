@@ -1,0 +1,12 @@
+Database is connected successfully !
+FT-06 control Reg->Voting {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0x41f81638f449e03a6127613ca153b725639a3fa09d24174d95bbf2b043b0840e","block":653,"gas":47557}
+FT-06 Voting->Reg backwards {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"InvalidPhaseChange(1, 0)"}
+FT-06 Voting->Voting repeat {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"InvalidPhaseChange(1, 1)"}
+FT-06 Voting->5 invalid value {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","ok":false,"revert":"Error happened while trying to execute a function inside a smart contract","raw":"Error happened while trying to execute a function inside a smart contract"}
+FT-05 voterRegisteration during Voting (eth_call from registrar) {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"WrongPhase(0, 1)"}
+FT-05 addVoter during Voting (eth_call from registrar) {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"WrongPhase(0, 1)"}
+FT-05 voterRegisteration during Voting (sent by admin acct 0) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"WrongPhase(0, 1)"}
+FT-05 addContestant during Voting (admin) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"WrongPhase(0, 1)"}
+FT-05 web registration during Voting {"ok":false,"step":"otpverify","alert":"We couldn&#39;t register your wallet on the blockchain. Nothing was saved. Please try again later."}
+FT-07 zero state (Voting) {"block":657,"phase":1,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 1)","voteCastEvents":0}
+OPEN END {"chain":{"block":657,"phase":1,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 1)","voteCastEvents":0}}

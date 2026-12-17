@@ -2,6 +2,37 @@
 
 Decisions that change or settle something in `REQUIREMENTS.md`. Newest first.
 
+## D-004: Semaphore contracts as a dependency, fixed proof depth 10 (2026-12-06)
+
+**Affects:** ANON-0 to ANON-5; Global Constraints (dependency list).
+
+**Context.** Anonymous voting (Phase 4) needs the Semaphore contracts on-chain.
+`@semaphore-protocol/core` (proofs in JavaScript) was already installed;
+the Solidity contracts are a separate package, which is not on the allowed list.
+
+**Decision.**
+- Add `@semaphore-protocol/contracts@4.14.5`, the same version as `core`.
+  It brings `@zk-kit/lean-imt.sol@2.0.1` and `poseidon-solidity@0.0.5`.
+- Every proof uses Merkle tree depth 10 (up to 1,024 voters), whatever the
+  group's real size. Semaphore v4 accepts a proof at a larger depth than the
+  tree, so one pair of circuit files (`semaphore-10.wasm`, `semaphore-10.zkey`)
+  serves every election, and they are served from this app rather than fetched
+  from the internet when a voter votes. Raise the depth if an election can
+  have more than 1,024 voters.
+- The circuit files come from Semaphore's artifact host (snark-artifacts.pse.dev,
+  version 4.13.0, which `@semaphore-protocol/proof` 4.14.5 asks for).
+- The browser code is bundled with `esbuild` (named in ANON-1) as a dev
+  dependency.
+
+**Why.** These are the official packages the spec names (ANON-0: "latest
+stable"); the spike in `docs/anon-spike.md` shows they compile with solc
+0.8.24 and `paris` and deploy on Ganache UI unchanged.
+
+**Consequences.**
+- Two more contracts and one library are deployed by `npm run migrate`.
+- `npm audit` reports issues in transitive packages of the Semaphore stack;
+  none are loaded by the contracts.
+
 ## D-003: A fresh CSRF token at login, not the pre-login one (2026-11-03)
 
 **Affects:** SEC-9, SEC-5; plan Task 3 ("`lib/session.startSession` must carry

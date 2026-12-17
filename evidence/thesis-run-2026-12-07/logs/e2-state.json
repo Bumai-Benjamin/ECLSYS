@@ -1,0 +1,1135 @@
+{
+  "voters": {
+    "e2b-v01": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x6Ceb0355D241eb484BfBd36bfD9373C703A28487",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 2453,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 3831,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 6891
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:23:44.644Z",
+        "formMs": 109,
+        "keyCreateMs": 225,
+        "keyLockMs": 3620,
+        "t1_keyReady": "2026-12-06T23:23:48.599Z",
+        "registerdataMs": 111,
+        "t2_otpIssued": "2026-12-06T23:23:48.771Z",
+        "otpReadMs": 744,
+        "t3_otpRead": "2026-12-06T23:23:49.515Z",
+        "otpverifyMs": 1128,
+        "t4_registered": "2026-12-06T23:23:50.643Z",
+        "totalMs": 5999
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xf5060dd706c26831bdaad8c89971ea1fac7a6841132fab7462d065a827ebd12e",
+          "blockNumber": 757,
+          "status": 1,
+          "nullifier": "15849776184623481131104706280176934483085968568221788739262976854783369763839"
+        },
+        "timing": {
+          "groupMs": 343,
+          "proofMs": 7365,
+          "relayMs": 8827,
+          "totalMs": 16720
+        },
+        "sentAt": "2026-12-06T23:36:46.480Z"
+      }
+    },
+    "e2b-v02": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xda4a68F285Ee15A20288e6242d5FfAC7C5CE9d48",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 2567,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 3799,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 7285
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:23:58.004Z",
+        "formMs": 84,
+        "keyCreateMs": 154,
+        "keyLockMs": 685,
+        "t1_keyReady": "2026-12-06T23:23:58.927Z",
+        "registerdataMs": 144,
+        "t2_otpIssued": "2026-12-06T23:23:59.155Z",
+        "otpReadMs": 27762,
+        "t3_otpRead": "2026-12-06T23:24:26.917Z",
+        "otpverifyMs": 4329,
+        "t4_registered": "2026-12-06T23:24:31.247Z",
+        "totalMs": 33243
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xeac64dfadc7df4f36214c3567eceb361a853cd8675c8bd53ff1115001edeee62",
+          "blockNumber": 758,
+          "status": 1,
+          "nullifier": "17000815930716599813250425033601472419865675677310487416606285726200679260909"
+        },
+        "timing": {
+          "groupMs": 284,
+          "proofMs": 4442,
+          "relayMs": 16315,
+          "totalMs": 21102
+        },
+        "sentAt": "2026-12-06T23:37:11.850Z"
+      }
+    },
+    "e2b-v03": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x622ecF50eDf7A5B335e4e10a07d295B0e76f3433",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4306,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 2189,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 6738
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:24:37.996Z",
+        "formMs": 231,
+        "keyCreateMs": 1402,
+        "keyLockMs": 703,
+        "t1_keyReady": "2026-12-06T23:24:40.332Z",
+        "registerdataMs": 216,
+        "t2_otpIssued": "2026-12-06T23:24:40.767Z",
+        "otpReadMs": 18222,
+        "t3_otpRead": "2026-12-06T23:24:58.989Z",
+        "otpverifyMs": 4353,
+        "t4_registered": "2026-12-06T23:25:03.342Z",
+        "totalMs": 25346
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xbe7654cb4e86ac19b3fb1fb3e26d2b721fc35d8458e312bf88df13b90514bc2c",
+          "blockNumber": 759,
+          "status": 1,
+          "nullifier": "19462694171542408141256565284906627148431795901872803672587632038471709120400"
+        },
+        "timing": {
+          "groupMs": 386,
+          "proofMs": 4360,
+          "relayMs": 8803,
+          "totalMs": 13696
+        },
+        "sentAt": "2026-12-06T23:37:28.656Z"
+      }
+    },
+    "e2b-v04": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x0A328A613F7832A7c0B6a78Ed201174FC20A4Eea",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4140,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 924,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 5161
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:25:08.510Z",
+        "formMs": 54,
+        "keyCreateMs": 168,
+        "keyLockMs": 3611,
+        "t1_keyReady": "2026-12-06T23:25:12.343Z",
+        "registerdataMs": 207,
+        "t2_otpIssued": "2026-12-06T23:25:13.060Z",
+        "otpReadMs": 55586,
+        "t3_otpRead": "2026-12-06T23:26:08.646Z",
+        "otpverifyMs": 4342,
+        "t4_registered": "2026-12-06T23:26:12.988Z",
+        "totalMs": 64478
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x3b622b7213bb2bf1b68e79c160ca0021b82e57248fdfcd62d18df9f3a589715c",
+          "blockNumber": 760,
+          "status": 1,
+          "nullifier": "7874959384163849718027340831605012303251744846861661542462100417303644559954"
+        },
+        "timing": {
+          "groupMs": 353,
+          "proofMs": 4279,
+          "relayMs": 15018,
+          "totalMs": 19750
+        },
+        "sentAt": "2026-12-06T23:37:53.124Z"
+      }
+    },
+    "e2b-v05": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x205411f35681d2BE2A6fc2c37E95c98396869766",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 2932,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1488,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4754
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:26:17.806Z",
+        "formMs": 44,
+        "keyCreateMs": 187,
+        "keyLockMs": 3619,
+        "t1_keyReady": "2026-12-06T23:26:21.656Z",
+        "registerdataMs": 227,
+        "t2_otpIssued": "2026-12-06T23:26:21.996Z",
+        "otpReadMs": 62027,
+        "t3_otpRead": "2026-12-06T23:27:24.031Z",
+        "otpverifyMs": 3502,
+        "t4_registered": "2026-12-06T23:27:27.535Z",
+        "totalMs": 69729
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x62bdbe926d02ac0dee0484f69945c799a0fdb45b99955bf3401a9831ff307a68",
+          "blockNumber": 761,
+          "status": 1,
+          "nullifier": "14409266687554007398066984632950234491359060507295304029998915907396021248283"
+        },
+        "timing": {
+          "groupMs": 2152,
+          "proofMs": 4479,
+          "relayMs": 8635,
+          "totalMs": 15391
+        },
+        "sentAt": "2026-12-06T23:38:14.216Z"
+      }
+    },
+    "e2b-v06": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xAF3e277D98458cE2A65826208dD8CacA75b4ec0f",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4073,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 952,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 5243
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:27:32.797Z",
+        "formMs": 304,
+        "keyCreateMs": 2803,
+        "keyLockMs": 765,
+        "t1_keyReady": "2026-12-06T23:27:36.669Z",
+        "registerdataMs": 278,
+        "t2_otpIssued": "2026-12-06T23:27:37.232Z",
+        "otpReadMs": 32462,
+        "t3_otpRead": "2026-12-06T23:28:09.694Z",
+        "otpverifyMs": 7377,
+        "t4_registered": "2026-12-06T23:28:17.072Z",
+        "totalMs": 44275
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xc37bb9731f6e5391ddf84b93d1b6545aa93aa22ee5d93717939bbeb2d14f15a8",
+          "blockNumber": 762,
+          "status": 1,
+          "nullifier": "21377661628069632291127674891210930548612355381780810419114181020955120134692"
+        },
+        "timing": {
+          "groupMs": 390,
+          "proofMs": 2977,
+          "relayMs": 10459,
+          "totalMs": 14057
+        },
+        "sentAt": "2026-12-06T23:38:38.071Z"
+      }
+    },
+    "e2b-v07": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xA5d31759A526FFbA5D17D7a14206F9860ea7081F",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4229,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 2651,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 7013
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:28:24.099Z",
+        "formMs": 172,
+        "keyCreateMs": 1181,
+        "keyLockMs": 731,
+        "t1_keyReady": "2026-12-06T23:28:26.183Z",
+        "registerdataMs": 158,
+        "t2_otpIssued": "2026-12-06T23:28:26.426Z",
+        "otpReadMs": 27924,
+        "t3_otpRead": "2026-12-06T23:28:54.351Z",
+        "otpverifyMs": 4178,
+        "t4_registered": "2026-12-06T23:28:58.529Z",
+        "totalMs": 34430
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xca8ba816fdd08058371613bbcbcc2fbaa5d5163fccb638d14a23cfee01410602",
+          "blockNumber": 763,
+          "status": 1,
+          "nullifier": "11242119069801066985191334202023769414344265131851472606091079762487335896513"
+        },
+        "timing": {
+          "groupMs": 351,
+          "proofMs": 4492,
+          "relayMs": 24696,
+          "totalMs": 29906
+        },
+        "sentAt": "2026-12-06T23:39:12.513Z"
+      }
+    },
+    "e2b-v08": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xb6B46F73ac8c9122F28cA760cbDcD40D91A6f84f",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4136,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1384,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 5683
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:29:04.226Z",
+        "formMs": 273,
+        "keyCreateMs": 2699,
+        "keyLockMs": 864,
+        "t1_keyReady": "2026-12-06T23:29:08.062Z",
+        "registerdataMs": 146,
+        "t2_otpIssued": "2026-12-06T23:29:08.293Z",
+        "otpReadMs": 26792,
+        "t3_otpRead": "2026-12-06T23:29:35.085Z",
+        "otpverifyMs": 1649,
+        "t4_registered": "2026-12-06T23:29:36.734Z",
+        "totalMs": 32508
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x3c5b5305142f2210292666b1c89cc56026e0806164c48b477e588b4b8e2dd0ed",
+          "blockNumber": 764,
+          "status": 1,
+          "nullifier": "846831810337173775731689390170475979133747235933182708874837687557012979205"
+        },
+        "timing": {
+          "groupMs": 510,
+          "proofMs": 8955,
+          "relayMs": 11332,
+          "totalMs": 20954
+        },
+        "sentAt": "2026-12-06T23:39:42.402Z"
+      }
+    },
+    "e2b-v09": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xF1d29ADD722cdbfffa16e384db5F7Da5f2e67eeb",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 2469,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 943,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4339
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:29:41.151Z",
+        "formMs": 181,
+        "keyCreateMs": 2882,
+        "keyLockMs": 730,
+        "t1_keyReady": "2026-12-06T23:29:44.944Z",
+        "registerdataMs": 155,
+        "t2_otpIssued": "2026-12-06T23:29:45.245Z",
+        "otpReadMs": 39361,
+        "t3_otpRead": "2026-12-06T23:30:24.606Z",
+        "otpverifyMs": 888,
+        "t4_registered": "2026-12-06T23:30:25.495Z",
+        "totalMs": 44344
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x5278ea1852466def46a2dc00bba4e49d211f41a5a94636926e6ee14bcacf4438",
+          "blockNumber": 765,
+          "status": 1,
+          "nullifier": "21582586186103468160694445402052889094154280136807909635422495690387766885620"
+        },
+        "timing": {
+          "groupMs": 422,
+          "proofMs": 8987,
+          "relayMs": 11706,
+          "totalMs": 21252
+        },
+        "sentAt": "2026-12-06T23:40:06.685Z"
+      }
+    },
+    "e2b-v10": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xc233DD689a9Cb66e63954Baba154f181ADA4B51E",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 3664,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 2215,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 6046
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:30:31.632Z",
+        "formMs": 5420,
+        "keyCreateMs": 203,
+        "keyLockMs": 909,
+        "t1_keyReady": "2026-12-06T23:30:38.164Z",
+        "registerdataMs": 386,
+        "t2_otpIssued": "2026-12-06T23:30:38.870Z",
+        "otpReadMs": 26471,
+        "t3_otpRead": "2026-12-06T23:31:05.342Z",
+        "otpverifyMs": 7614,
+        "t4_registered": "2026-12-06T23:31:12.956Z",
+        "totalMs": 41324
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xb3e692d8064a8895a4c8723cc31246fd6faa8112765e63f972d2edbac6c626aa",
+          "blockNumber": 766,
+          "status": 1,
+          "nullifier": "21793067233210806645336592780192023797637412791909375615828448501084283545837"
+        },
+        "timing": {
+          "groupMs": 535,
+          "proofMs": 4557,
+          "relayMs": 11972,
+          "totalMs": 17208
+        },
+        "sentAt": "2026-12-06T23:40:28.759Z"
+      }
+    },
+    "e2b-v11": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x3b7a392cFcC2BDf28342e113e21A9AC738206C83",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 1187,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 858,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 2585
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:31:15.599Z",
+        "formMs": 124,
+        "keyCreateMs": 1793,
+        "keyLockMs": 1596,
+        "t1_keyReady": "2026-12-06T23:31:19.112Z",
+        "registerdataMs": 248,
+        "t2_otpIssued": "2026-12-06T23:31:19.416Z",
+        "otpReadMs": 14000,
+        "t3_otpRead": "2026-12-06T23:31:33.418Z",
+        "otpverifyMs": 2813,
+        "t4_registered": "2026-12-06T23:31:36.231Z",
+        "totalMs": 20632
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x3c787592e98e2255f23f120945aa23263c34dd5c093c1f28adc2b563d8a0018b",
+          "blockNumber": 775,
+          "status": 1,
+          "nullifier": "13563140642508096915488384730134008642013750962755839443611579657637302329329"
+        },
+        "timing": {
+          "groupMs": 15774,
+          "proofMs": 4980,
+          "relayMs": 35827,
+          "totalMs": 56632
+        },
+        "sentAt": "2026-12-06T23:42:51.836Z"
+      }
+    },
+    "e2b-v12": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x2e08D198Ee870E86fB3eF5C0ea54f6ae8B342dFD",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 989,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1867,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3005
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:31:39.243Z",
+        "formMs": 66,
+        "keyCreateMs": 137,
+        "keyLockMs": 666,
+        "t1_keyReady": "2026-12-06T23:31:40.112Z",
+        "registerdataMs": 205,
+        "t2_otpIssued": "2026-12-06T23:31:40.377Z",
+        "otpReadMs": 35655,
+        "t3_otpRead": "2026-12-06T23:32:16.032Z",
+        "otpverifyMs": 1113,
+        "t4_registered": "2026-12-06T23:32:17.146Z",
+        "totalMs": 37903
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x2290449a45a6f803a5a478c0bbf0deb6c430806e460796df7bc2407c5baf36ce",
+          "blockNumber": 768,
+          "status": 1,
+          "nullifier": "15114970511091665500089434938945760066578493060302097321838861576236379850455"
+        },
+        "timing": {
+          "groupMs": 3207,
+          "proofMs": 10721,
+          "relayMs": 28344,
+          "totalMs": 42571
+        },
+        "sentAt": "2026-12-06T23:41:19.874Z"
+      }
+    },
+    "e2b-v13": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xEBF877f198df8Bf3188cE5c29D5E1CA568b3DfC1",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 2047,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 912,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3115
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:32:20.268Z",
+        "formMs": 55,
+        "keyCreateMs": 613,
+        "keyLockMs": 2805,
+        "t1_keyReady": "2026-12-06T23:32:23.741Z",
+        "registerdataMs": 177,
+        "t2_otpIssued": "2026-12-06T23:32:23.987Z",
+        "otpReadMs": 15961,
+        "t3_otpRead": "2026-12-06T23:32:39.948Z",
+        "otpverifyMs": 2329,
+        "t4_registered": "2026-12-06T23:32:42.278Z",
+        "totalMs": 22010
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x779b48431cd6d93988d534aa03e3843abad4216ce6667c4b615f42b65eae5335",
+          "blockNumber": 770,
+          "status": 1,
+          "nullifier": "4198070942398047223198731601021201254821830653862014127527183004679895941127"
+        },
+        "timing": {
+          "groupMs": 5344,
+          "proofMs": 5329,
+          "relayMs": 44078,
+          "totalMs": 54956
+        },
+        "sentAt": "2026-12-06T23:41:46.141Z"
+      }
+    },
+    "e2b-v14": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x29f6D0330B0025DB7B1Cc8FeAb13750C5C62aa8A",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 1479,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 801,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 2626
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:32:44.953Z",
+        "formMs": 111,
+        "keyCreateMs": 561,
+        "keyLockMs": 2841,
+        "t1_keyReady": "2026-12-06T23:32:48.466Z",
+        "registerdataMs": 116,
+        "t2_otpIssued": "2026-12-06T23:32:48.673Z",
+        "otpReadMs": 10851,
+        "t3_otpRead": "2026-12-06T23:32:59.524Z",
+        "otpverifyMs": 1387,
+        "t4_registered": "2026-12-06T23:33:00.911Z",
+        "totalMs": 15958
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xee00638c80b40222a39759ec4b838dc3df4ba8140d8cb79321994f212be5664a",
+          "blockNumber": 767,
+          "status": 1,
+          "nullifier": "10481163214746151203311227084632396448588672023249332104257734149999023484292"
+        },
+        "timing": {
+          "groupMs": 3882,
+          "proofMs": 8830,
+          "relayMs": 12599,
+          "totalMs": 25453
+        },
+        "sentAt": "2026-12-06T23:41:02.008Z"
+      }
+    },
+    "e2b-v15": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xA80B6ae3e3C0daCb2a5F383d8cd7A0012F0E10F9",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 2624,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 797,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3952
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:33:04.902Z",
+        "formMs": 42,
+        "keyCreateMs": 152,
+        "keyLockMs": 1955,
+        "t1_keyReady": "2026-12-06T23:33:07.051Z",
+        "registerdataMs": 166,
+        "t2_otpIssued": "2026-12-06T23:33:07.274Z",
+        "otpReadMs": 12394,
+        "t3_otpRead": "2026-12-06T23:33:19.668Z",
+        "otpverifyMs": 1065,
+        "t4_registered": "2026-12-06T23:33:20.734Z",
+        "totalMs": 15832
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x3cd2b98862a8d1852f9bf014f3ce289f2c0688653389da0d1c06dcf1233f11d4",
+          "blockNumber": 776,
+          "status": 1,
+          "nullifier": "17750377491009946513731604324342028793037621279118941976127300872086766565079"
+        },
+        "timing": {
+          "groupMs": 5089,
+          "proofMs": 3056,
+          "relayMs": 37107,
+          "totalMs": 45572
+        },
+        "sentAt": "2026-12-06T23:43:01.899Z"
+      }
+    },
+    "e2b-v16": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0xec252E3d73860D0DC4921d85e62191b6d69E9854",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 3547,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 2032,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 6137
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:33:26.909Z",
+        "formMs": 218,
+        "keyCreateMs": 141,
+        "keyLockMs": 624,
+        "t1_keyReady": "2026-12-06T23:33:27.892Z",
+        "registerdataMs": 373,
+        "t2_otpIssued": "2026-12-06T23:33:28.447Z",
+        "otpReadMs": 36391,
+        "t3_otpRead": "2026-12-06T23:34:04.838Z",
+        "otpverifyMs": 2872,
+        "t4_registered": "2026-12-06T23:34:07.711Z",
+        "totalMs": 40802
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xd17e6c5245d973241ae64b2dbf1558ee0718e7fd06527f4099ab54f2f7231d20",
+          "blockNumber": 769,
+          "status": 1,
+          "nullifier": "14346831207254112510757261072866864082111266237565674386988464410205159052906"
+        },
+        "timing": {
+          "groupMs": 3776,
+          "proofMs": 10936,
+          "relayMs": 35584,
+          "totalMs": 50408
+        },
+        "sentAt": "2026-12-06T23:41:27.169Z"
+      }
+    },
+    "e2b-v17": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x07849fa9aFD14e37ff14Ad5849B09Ea4e53FE2A6",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 1150,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1756,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3093
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:34:10.812Z",
+        "formMs": 57,
+        "keyCreateMs": 160,
+        "keyLockMs": 648,
+        "t1_keyReady": "2026-12-06T23:34:11.677Z",
+        "registerdataMs": 152,
+        "t2_otpIssued": "2026-12-06T23:34:11.874Z",
+        "otpReadMs": 27044,
+        "t3_otpRead": "2026-12-06T23:34:38.919Z",
+        "otpverifyMs": 2663,
+        "t4_registered": "2026-12-06T23:34:41.582Z",
+        "totalMs": 30770
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xe62e7670bf873815b7f0f762cfed5d7d5386dc3e6414ccf4fe283971b9da6260",
+          "blockNumber": 771,
+          "status": 1,
+          "nullifier": "20707707682812594521495835059056942178272158221505135286212642309155824380151"
+        },
+        "timing": {
+          "groupMs": 4224,
+          "proofMs": 5410,
+          "relayMs": 47149,
+          "totalMs": 57057
+        },
+        "sentAt": "2026-12-06T23:42:12.791Z"
+      }
+    },
+    "e2b-v18": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x50e4F638192a3D67a83bfe4a97eCb94620f8A1Bd",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 877,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 2013,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3010
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:34:44.611Z",
+        "formMs": 73,
+        "keyCreateMs": 161,
+        "keyLockMs": 720,
+        "t1_keyReady": "2026-12-06T23:34:45.565Z",
+        "registerdataMs": 171,
+        "t2_otpIssued": "2026-12-06T23:34:45.842Z",
+        "otpReadMs": 26992,
+        "t3_otpRead": "2026-12-06T23:35:12.835Z",
+        "otpverifyMs": 1024,
+        "t4_registered": "2026-12-06T23:35:13.859Z",
+        "totalMs": 29248
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x8c0c494b362c39a7f818dbe0134d19f4d4fd8c0d3342f57dcd0163ef08dee5be",
+          "blockNumber": 772,
+          "status": 1,
+          "nullifier": "5433815573298064346316411921267075403991533778167257440911914742288542059776"
+        },
+        "timing": {
+          "groupMs": 9242,
+          "proofMs": 10065,
+          "relayMs": 25385,
+          "totalMs": 44844
+        },
+        "sentAt": "2026-12-06T23:42:21.650Z"
+      }
+    },
+    "e2b-v19": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x8aba5a200E36eb01341026Ed405f8a06fcD284bE",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 2417,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 750,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4017
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:35:17.921Z",
+        "formMs": 88,
+        "keyCreateMs": 157,
+        "keyLockMs": 1921,
+        "t1_keyReady": "2026-12-06T23:35:20.087Z",
+        "registerdataMs": 78,
+        "t2_otpIssued": "2026-12-06T23:35:20.223Z",
+        "otpReadMs": 27175,
+        "t3_otpRead": "2026-12-06T23:35:47.398Z",
+        "otpverifyMs": 3639,
+        "t4_registered": "2026-12-06T23:35:51.037Z",
+        "totalMs": 33116
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0xbacc6651b5fd031a050b840d92a26538c23203ee486319e5bd94ec88396ba186",
+          "blockNumber": 774,
+          "status": 1,
+          "nullifier": "5506779113702765501033780945768179887540980544865083303191686457765045376207"
+        },
+        "timing": {
+          "groupMs": 12002,
+          "proofMs": 16134,
+          "relayMs": 32170,
+          "totalMs": 60355
+        },
+        "sentAt": "2026-12-06T23:42:41.964Z"
+      }
+    },
+    "e2b-v20": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x7f21db9B2f4B6D8780E6851e2F150baB1Dd1fC7D",
+      "plan": 3,
+      "account": {
+        "register": {
+          "ms": 989,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 3703,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4776
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:35:55.836Z",
+        "formMs": 95,
+        "keyCreateMs": 156,
+        "keyLockMs": 630,
+        "t1_keyReady": "2026-12-06T23:35:56.717Z",
+        "registerdataMs": 138,
+        "t2_otpIssued": "2026-12-06T23:35:56.965Z",
+        "otpReadMs": 1209,
+        "t3_otpRead": "2026-12-06T23:35:58.174Z",
+        "otpverifyMs": 1189,
+        "t4_registered": "2026-12-06T23:35:59.363Z",
+        "totalMs": 3527
+      },
+      "vote": {
+        "status": 200,
+        "body": {
+          "txHash": "0x8566b5102013c015827d9e373d9cd29de8fa07e0b8108987088f1356c2865dae",
+          "blockNumber": 773,
+          "status": 1,
+          "nullifier": "11170351213053538738291801712955350916270636947359969412070502672838862575179"
+        },
+        "timing": {
+          "groupMs": 7408,
+          "proofMs": 11433,
+          "relayMs": 31566,
+          "totalMs": 50621
+        },
+        "sentAt": "2026-12-06T23:42:31.893Z"
+      }
+    }
+  },
+  "contract": "0x0CE1e6e52b7b9684D857D34C39fcBbf3694A42e6",
+  "electionId": "73545670727780303468144222214397305236700676838",
+  "regWaveMs": 743425,
+  "regStats": {
+    "waveSeconds": 743,
+    "registeredPerMinute": 1.61,
+    "accountCreateAndLoginMs": {
+      "n": 20,
+      "mean": 4773,
+      "median": 4765,
+      "min": 2585,
+      "max": 7285
+    },
+    "signupPostMs": {
+      "n": 20,
+      "mean": 2614,
+      "median": 2518,
+      "min": 877,
+      "max": 4306
+    },
+    "loginPostMs": {
+      "n": 20,
+      "mean": 1793,
+      "median": 1622,
+      "min": 750,
+      "max": 3831
+    },
+    "formPageMs": {
+      "n": 20,
+      "mean": 390,
+      "median": 102,
+      "min": 42,
+      "max": 5420
+    },
+    "keyCreateMs": {
+      "n": 20,
+      "mean": 797,
+      "median": 195,
+      "min": 137,
+      "max": 2882
+    },
+    "keyLockMs": {
+      "n": 20,
+      "mean": 1532,
+      "median": 815,
+      "min": 624,
+      "max": 3620
+    },
+    "registerdataMs": {
+      "n": 20,
+      "mean": 193,
+      "median": 169,
+      "min": 78,
+      "max": 386
+    },
+    "otpReadMs_scriptedHumanStep": {
+      "n": 20,
+      "mean": 26251,
+      "median": 27018,
+      "min": 744,
+      "max": 62027
+    },
+    "otpverifyMs_includesTwoTxs": {
+      "n": 20,
+      "mean": 2973,
+      "median": 2738,
+      "min": 888,
+      "max": 7614
+    },
+    "registrationTotalMs_includesRateLimitWaits": {
+      "n": 20,
+      "mean": 32274,
+      "median": 32812,
+      "min": 3527,
+      "max": 69729
+    }
+  },
+  "regGas": {
+    "voterRegisteration": {
+      "n": 20,
+      "mean": 49906,
+      "median": 49907,
+      "min": 49895,
+      "max": 49907
+    },
+    "addVoter": {
+      "n": 20,
+      "mean": 176845,
+      "median": 173352,
+      "min": 104796,
+      "max": 230604
+    }
+  },
+  "voteStats": {
+    "sequential10Seconds": 242.5,
+    "sequentialVotesPerMinute": 2.47,
+    "burst10Seconds": 153.1,
+    "burstVotesPerMinute": 3.92,
+    "waveSeconds": 395.8,
+    "groupFetchMs": {
+      "n": 20,
+      "mean": 3784,
+      "median": 2680,
+      "min": 284,
+      "max": 15774
+    },
+    "proofMs_node": {
+      "n": 20,
+      "mean": 7089,
+      "median": 5370,
+      "min": 2977,
+      "max": 16134
+    },
+    "proofMs_node_sequentialOnly": {
+      "n": 10,
+      "mean": 5489,
+      "median": 4486,
+      "min": 2977,
+      "max": 8987
+    },
+    "relayToReceiptMs": {
+      "n": 20,
+      "mean": 22879,
+      "median": 20506,
+      "min": 8635,
+      "max": 47149
+    },
+    "relayToReceiptMs_sequentialOnly": {
+      "n": 10,
+      "mean": 12776,
+      "median": 11519,
+      "min": 8635,
+      "max": 24696
+    },
+    "voteTotalMs": {
+      "n": 20,
+      "mean": 33925,
+      "median": 27680,
+      "min": 13696,
+      "max": 60355
+    },
+    "castVoteGas": {
+      "n": 20,
+      "mean": 301405,
+      "median": 299696,
+      "min": 299672,
+      "max": 316796
+    },
+    "relayerEthSpent": "0",
+    "accepted": 20
+  }
+}

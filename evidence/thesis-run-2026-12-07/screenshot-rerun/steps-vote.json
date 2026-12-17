@@ -1,0 +1,52 @@
+[
+  {
+    "step": "AT-01-a",
+    "actor": "Voter e3-v2 tricked by a look-alike page (browser)",
+    "action": "At /voting choose Candidate A and load the voting key the look-alike page created (not registered), with its passphrase; Review my vote, Cast vote",
+    "expected": "Refused: the key is not a registered voter",
+    "actual": "This voting key is not on the list of verified voters for this election.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-01-a_look-alike-key-refused-as-non-member.png",
+    "time": "2026-12-07 18:41:16"
+  },
+  {
+    "step": "AT-01-b",
+    "actor": "Attacker holding e3-v2's key file (browser)",
+    "action": "Load e3-v2's real key backup with a guessed passphrase; Cast vote",
+    "expected": "Refused: key cannot be unlocked",
+    "actual": "That passphrase is wrong.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-01-b_real-key-wrong-passphrase-refused.png",
+    "time": "2026-12-07 18:41:22"
+  },
+  {
+    "step": "AT-02-a",
+    "actor": "Voter e3-v1 with dev tools (browser)",
+    "action": "Choose Candidate A; proof built for A; the outgoing POST /api/vote is paused and proof.message changed 1 -> 2 (Candidate B) before it is sent",
+    "expected": "Refused: the proof no longer matches the ballot",
+    "actual": "HTTP 400: The vote could not be verified. Please try again.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-02-a_proof-for-a-tampered-to-b-refused.png",
+    "time": "2026-12-07 18:41:54"
+  },
+  {
+    "step": "AT-02-b",
+    "actor": "Voter e3-v1 with dev tools (browser)",
+    "action": "Mirror case: choose Candidate B; change proof.message 2 -> 1 (Candidate A) in the paused request",
+    "expected": "Refused",
+    "actual": "HTTP 400: The vote could not be verified. Please try again.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-02-b_proof-for-b-tampered-to-a-refused.png",
+    "time": "2026-12-07 18:42:14"
+  },
+  {
+    "step": "AT-02-c",
+    "actor": "Voter e3-v1 (browser)",
+    "action": "Control: vote for Candidate A without changing the request",
+    "expected": "Accepted; one VoteCast",
+    "actual": "RECEIPT tx 0xd02d124b0aeb4429484a98711490e6e3da206e9874cdcc42b344ecddd54eb616 block 798 nullifier 2044489163555472546793 (VoteCast events: 1)",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-02-c_untouched-vote-accepted-receipt.png",
+    "time": "2026-12-07 18:42:32"
+  }
+]

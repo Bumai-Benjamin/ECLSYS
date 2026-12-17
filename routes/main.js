@@ -11,6 +11,15 @@ var getAge = require('get-age');
 
 var OTP_PURPOSE = 'register_vote';
 var CHAIN_FAILED = "We couldn't register your wallet on the blockchain. Nothing was saved. Please try again later.";
+var NO_KEY = 'Your browser could not create your voting key. Please enable JavaScript, reload this page and try again.';
+// A Semaphore identity commitment: a number in the BN254 scalar field, not 0
+var FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+
+function commitmentFrom(value) {
+  if (typeof value !== 'string' || !/^[0-9]{1,78}$/.test(value)) return null;
+  var n = BigInt(value);
+  return n > 0n && n < FIELD ? n.toString() : null;
+}
 
 // SEC-2: voter registration is only for logged-in users
 router.use(['/form', '/registerdata', '/otpverify'], auth.requireLogin);
@@ -110,6 +119,13 @@ router.post('/otpverify', function(req, res, next) {
       return res.render('voter-registration.ejs', { alertMsg: 'No registration is in progress. Please start the registration again.' });
     }
 
+    // ANON-1: the browser made the voter's identity and sends only its
+    // commitment. It goes on-chain and is never stored next to the voter.
+    var commitment = commitmentFrom(req.body.identity_commitment);
+    if (!commitment) {
+      return res.render('emailverify.ejs', { alertMsg: NO_KEY });
+    }
+
     otp.verify(pending.regId, OTP_PURPOSE, req.body.otp)
       .then(async function (result) {
         if (result === 'wrong') {
@@ -134,6 +150,19 @@ router.post('/otpverify', function(req, res, next) {
           return res.render('voter-registration.ejs', { alertMsg: CHAIN_FAILED });
         }
 
+        // ANON-1: the wallet is the person's registration record; the
+        // commitment is what lets them vote. On failure nothing is saved in the
+        // DB, so trying again registers a new key (the wallet step then reports
+        // "already registered"). The error is not logged: web3 quotes the call
+        // data, which contains the commitment.
+        try {
+          await req.app.locals.chain.addVoter(commitment);
+        } catch (err) {
+          console.error('Adding the voting key on-chain failed: ' + (err && err.name || 'Error'));
+          await audit.record(pending.regId, 'chain_add_key_failed', '');
+          return res.render('voter-registration.ejs', { alertMsg: CHAIN_FAILED });
+        }
+
         // The wallet is now registered on-chain. If the DB write fails the two
         // disagree; record it so the admin sees it in the voter table (Review Focus 2).
         try {
@@ -143,7 +172,7 @@ router.post('/otpverify', function(req, res, next) {
           throw err;
         }
         await audit.record(pending.regId, 'voter_registered');
-        res.render('voter-registration.ejs', { alertMsg: 'You are successfully registered' });
+        res.render('voter-registration.ejs', { alertMsg: 'You are successfully registered', keyCreated: true });
       })
       .catch(next);
 })

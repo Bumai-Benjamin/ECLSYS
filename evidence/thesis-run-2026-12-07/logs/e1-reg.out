@@ -1,0 +1,85 @@
+Database is connected successfully !
+SETUP {"contract":"0x08A7516e6235c52EF8D18939a0779694E13f8ca3","semaphore":"0x5212210CA4BC7fEefC24b1ff870aA5A55b37aFDb","electionId":"49403244271509698818328065884329374518903540899","machine":{"cpu":"Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz","cores":4,"ramGB":8,"os":"Windows_NT 10.0.19045","node":"v18.20
+FT-06 Reg->Done skip {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","ok":false,"revert":"InvalidPhaseChange(0, 2)"}
+AT-07 expiry code issued {"voter":"e1-otp@example.test","status":200,"issuedAt":"2026-12-06T22:40:37.415Z"}
+FT-09 register e1-v1 {"ok":true,"alert":"You are successfully registered","wallet":"0xCF82b9d0F369Df4746aaC196224bc3B17Da3C95e","timing":{"t0_form":"2026-12-06T22:40:38.576Z","formMs":131,"keyCreateMs":2215,"keyLockMs":1111,"t1_keyReady":"2026-12-06T22:40:42.035Z","registerdataMs":161,"t2_otpIssued":"2026-12-06T22:40:42
+FT-09 register e1-v2 {"ok":true,"alert":"You are successfully registered","wallet":"0xC935Ce6B9907ca484de857146CeED0821309428E","timing":{"t0_form":"2026-12-06T22:40:58.421Z","formMs":69,"keyCreateMs":1697,"keyLockMs":1955,"t1_keyReady":"2026-12-06T22:41:02.142Z","registerdataMs":135,"t2_otpIssued":"2026-12-06T22:41:02.
+FT-09 register e1-v3 {"ok":true,"alert":"You are successfully registered","wallet":"0x6E036ea769dF69Da95Af11b53D26D729775bf8A8","timing":{"t0_form":"2026-12-06T22:41:43.300Z","formMs":102,"keyCreateMs":1973,"keyLockMs":1674,"t1_keyReady":"2026-12-06T22:41:47.049Z","registerdataMs":149,"t2_otpIssued":"2026-12-06T22:41:47
+FT-09 register e1-v4 {"ok":true,"alert":"You are successfully registered","wallet":"0x5E509d8bAC681F82B6AF20DcD0A5a8f6535A72D7","timing":{"t0_form":"2026-12-06T22:42:45.492Z","formMs":703,"keyCreateMs":2041,"keyLockMs":678,"t1_keyReady":"2026-12-06T22:42:48.914Z","registerdataMs":207,"t2_otpIssued":"2026-12-06T22:42:49.
+FT-09 register e1-v5 {"ok":true,"alert":"You are successfully registered","wallet":"0xe0f3c22F1e58BEe43B4CB8e382244beAE26FC7Ec","timing":{"t0_form":"2026-12-06T22:43:44.781Z","formMs":143,"keyCreateMs":161,"keyLockMs":3371,"t1_keyReady":"2026-12-06T22:43:48.456Z","registerdataMs":122,"t2_otpIssued":"2026-12-06T22:43:48.
+FT-09 register e1-v6 {"ok":true,"alert":"You are successfully registered","wallet":"0x87b24C914FFEA9c671856a5F2D79921Ab94A6dEd","timing":{"t0_form":"2026-12-06T22:44:05.933Z","formMs":55,"keyCreateMs":162,"keyLockMs":749,"t1_keyReady":"2026-12-06T22:44:06.899Z","registerdataMs":194,"t2_otpIssued":"2026-12-06T22:44:07.18
+AT-07 superseded first code {"sameAsSecond":false,"status":200,"alert":"That code is wrong. Please try again."}
+AT-07 code from a second session {"status":200,"alert":"No registration is in progress. Please start the registration again."}
+AT-07 wrong code 1 {"status":200,"alert":"That code is wrong. Please try again."}
+AT-07 wrong code 2 {"status":200,"alert":"That code is wrong. Please try again."}
+AT-07 wrong code 3 {"status":200,"alert":"That code is wrong. Please try again."}
+AT-07 wrong code 4 {"status":200,"alert":"Too many wrong codes. Please start the registration again to get a new code."}
+AT-07 right code after lock {"status":200,"alert":"No registration is in progress. Please start the registration again."}
+AT-07 restart and complete {"status":200,"alert":"You are successfully registered"}
+AT-07 replay used code {"status":200,"alert":"No registration is in progress. Please start the registration again."}
+AT-07 otp_codes rows {"rows":[{"id":23,"used":0,"attempts":5,"expires_at":"2026-12-06T22:49:44.000Z"},{"id":24,"used":0,"attempts":5,"expires_at":"2026-12-06T22:50:29.000Z"},{"id":25,"used":1,"attempts":1,"expires_at":"2026-12-06T22:51:51.000Z"}]}
+AT-08 victim ID with attacker account {"status":200,"alert":"That ID number does not match your account.","otpPage":false}
+AT-08 own ID with victim wallet {"status":200,"alert":"That wallet address is already registered to another voter.","otpPage":false}
+AT-06 SQLi in /form ID number {"status":200,"alert":"That ID number does not match your account.","otpPage":false}
+AT-08 under-18 account {"status":200,"text":"You cannot vote as your age is less than 18","otpPage":false}
+AT-08 registration txs before/after {"before":7,"after":7}
+AT-06 weak password {"password":"password","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"12345678","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"qwerty123","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"Password1","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"letmein!","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"iloveyou","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"admin123","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"welcome1","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"namibia2024","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 weak password {"password":"abc12345","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 correct password after 10 failures {"status":429,"location":null,"alert":" Something went wrong · ECN E-Vote Skip to content Something went wrong Too many failed logins for this account. Please wait 15 minutes and try again. Back to t"}
+AT-06 SQLi login {"email":"' OR '1'='1' -- ","password":"x","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 SQLi login {"email":"admin@gmail.com' -- ","password":"x","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 SQLi login {"email":"e1-target@example.test","password":"' OR 1=1 -- ","status":429,"location":null,"alert":""}
+AT-06 SQLi login {"email":"\" OR \"\"=\"","password":"\" OR \"\"=\"","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-06 SQLi in /register ID {"status":200,"alert":"The ID number must be exactly 11 digits."}
+AT-06 short password at sign-up {"status":200,"alert":"The password must be at least 8 characters."}
+AT-10 voter with correct password at /adlogin {"status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-10 brute force admin {"password":"admin","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-10 brute force admin {"password":"admin123","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-10 brute force admin {"password":"password","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-10 brute force admin {"password":"Admin@123","status":200,"location":null,"alert":"Your Email Address or password is wrong"}
+AT-10 audit_log after attempts {"rows":[{"id":34,"actor_reg_id":67,"action":"voter_registered","detail":null,"created_at":"2026-12-06T22:46:54.000Z"},{"id":33,"actor_reg_id":66,"action":"voter_registered","detail":null,"created_at":"2026-12-06T22:44:39.000Z"},{"id":32,"actor_reg_id":65,"action":"voter_registered","detail":null,"c
+FT-08 roles {"admin0":true,"registrar1":false,"relayer2":false,"anyRole3":false}
+AT-04 voterRegisteration from 0 (call only) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","ok":true,"tx":"0x828c5bf7600917c18d2236ebdad14469a01761faf9b90d96d1f68b3d20e31cbd","block":630,"gas":52245}
+AT-04 addVoter from 0 (call only) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","ok":true,"tx":"0x26da865c51be066b392e6fcacb0257db0e2ba0ebbea3e5b1a3acf0e4f6286b5e","block":631,"gas":199153}
+AT-04 voterRegisteration from 2 {"from":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","ok":false,"revert":"AccessControlUnauthorizedAccount(0x3894a7fE2A6064f0aa675639F71cBECc58194E9f, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addVoter from 2 {"from":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","ok":false,"revert":"AccessControlUnauthorizedAccount(0x3894a7fE2A6064f0aa675639F71cBECc58194E9f, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 voterRegisteration from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addVoter from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 voterRegisteration from 4 {"from":"0xAc3D7cEF31771459560F9e67da2732bD6e2664d8","ok":false,"revert":"AccessControlUnauthorizedAccount(0xAc3D7cEF31771459560F9e67da2732bD6e2664d8, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addVoter from 4 {"from":"0xAc3D7cEF31771459560F9e67da2732bD6e2664d8","ok":false,"revert":"AccessControlUnauthorizedAccount(0xAc3D7cEF31771459560F9e67da2732bD6e2664d8, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addContestant from 1 {"from":"0x216397258773E4Dd98976fa878765D1aC0D7aF75","ok":false,"revert":"AccessControlUnauthorizedAccount(0x216397258773E4Dd98976fa878765D1aC0D7aF75, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from 1 {"from":"0x216397258773E4Dd98976fa878765D1aC0D7aF75","ok":false,"revert":"AccessControlUnauthorizedAccount(0x216397258773E4Dd98976fa878765D1aC0D7aF75, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 addContestant from 2 {"from":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","ok":false,"revert":"AccessControlUnauthorizedAccount(0x3894a7fE2A6064f0aa675639F71cBECc58194E9f, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from 2 {"from":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","ok":false,"revert":"AccessControlUnauthorizedAccount(0x3894a7fE2A6064f0aa675639F71cBECc58194E9f, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 addContestant from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 addContestant from 4 {"from":"0xAc3D7cEF31771459560F9e67da2732bD6e2664d8","ok":false,"revert":"AccessControlUnauthorizedAccount(0xAc3D7cEF31771459560F9e67da2732bD6e2664d8, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from 4 {"from":"0xAc3D7cEF31771459560F9e67da2732bD6e2664d8","ok":false,"revert":"AccessControlUnauthorizedAccount(0xAc3D7cEF31771459560F9e67da2732bD6e2664d8, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 malformed voterRegisteration(0x0) from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 malformed addVoter(0) from 1 (registrar) {"from":"0x216397258773E4Dd98976fa878765D1aC0D7aF75","ok":false,"revert":"AccessControlUnauthorizedAccount(0x216397258773E4Dd98976fa878765D1aC0D7aF75, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 self-grant ADMIN from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0x0000000000000000000000000000000000000000000000000000000000000000)"}
+AT-04 self-grant REGISTRAR from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0x0000000000000000000000000000000000000000000000000000000000000000)"}
+AT-04 self-grant RELAYER from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0x0000000000000000000000000000000000000000000000000000000000000000)"}
+AT-04 Semaphore.addMember direct from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"Semaphore__CallerIsNotTheGroupAdmin()"}
+AT-04 vote(1) legacy from 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","ok":false,"revert":"AnonymousVotingOnly()"}
+AT-04 state before/after {"before":{"block":629,"phase":0,"contestants":2,"voters":7,"voteCountField":[0,0],"results":"WrongPhase(2, 0)","voteCastEvents":0},"after":{"block":651,"phase":0,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 0)","voteCastEvents":0}}
+FT-05 castVote via /api/vote during Registration {"status":400,"body":{"error":"not-voting","message":"Voting is not open."}}
+FT-05 castVote direct from relayer during Registration {"from":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","ok":false,"revert":"WrongPhase(1, 0)"}
+Error: The leaf at index '-1' does not exist in this tree
+    at LeanIMT.generateProof (C:\Users\user\Desktop\ECLSYS\node_modules\@zk-kit\lean-imt\dist\index.cjs:250:19)
+    at Group.generateMerkleProof (C:\Users\user\Desktop\ECLSYS\node_modules\@semaphore-protocol\group\dist\index.cjs:119:29)
+    at Object.generateProof (C:\Users\user\Desktop\ECLSYS\node_modules\@semaphore-protocol\proof\dist\index.node.cjs:94:42)
+    at Object.prove (C:\Users\user\Desktop\ECLSYS\lib\browser\voting-key.js:105:27)
+    at Object.prove (C:\Users\user\Desktop\ECLSYS\scripts\thesis\lib.js:277:27)
+    at Object.vote (C:\Users\user\Desktop\ECLSYS\scripts\thesis\voter.js:107:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Object.reg (C:\Users\user\Desktop\ECLSYS\scripts\thesis\e1.js:221:8)
+EXIT 1

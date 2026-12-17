@@ -26,24 +26,25 @@
         <ul>
           <li>You need to be <strong>18 or older</strong>.</li>
           <li>You need your <strong>Namibian ID number</strong> (11 digits).</li>
-          <li>You need the <strong>MetaMask</strong> browser extension with a wallet. The wallet is what you vote with.</li>
+          <li>You need the <strong>MetaMask</strong> browser extension with a wallet to register. You don't need it to vote.</li>
+          <li>When you register you create a <strong>voting key</strong> protected by a passphrase. Keep the passphrase and the backup file you download: you need them to vote.</li>
         </ul>
       </section>
 
       <section class="panel" aria-labelledby="phases-title">
         <h2 id="phases-title">The three phases</h2>
         <h3>1. Registration</h3>
-        <p>Register your wallet on the <a href="/form">Voter registration</a> page: enter your ID number, connect MetaMask, then type the code we email you. You can only register during this phase.</p>
+        <p>Register your wallet on the <a href="/form">Voter registration</a> page: enter your ID number, connect MetaMask, type the code we email you and choose a passphrase for your voting key. Then download the backup of your voting key. You can only register during this phase.</p>
         <h3>2. Voting</h3>
-        <p>On the <a href="/voting">Voting</a> page, choose a candidate, check your choice, and confirm the transaction in MetaMask. You can vote once, and you can't change your vote afterwards. You get a receipt you can check on the audit page.</p>
+        <p>On the <a href="/voting">Voting</a> page, choose a candidate, enter your voting-key passphrase (and choose your backup file if this isn't the browser you registered in), and check your choice. The election server sends your vote, so there is nothing to confirm in MetaMask. You can vote once, and you can't change your vote afterwards. You get a receipt number you can find on the audit page.</p>
         <h3>3. Results</h3>
         <p>When voting closes, the totals appear on the <a href="/result">Results</a> page. Anyone with an account can re-count the votes on the <a href="/audit">audit page</a>.</p>
       </section>
 
       <section class="panel" aria-labelledby="privacy-title">
         <h2 id="privacy-title">Your privacy</h2>
-        <p>Your vote is recorded on the blockchain. Your choice is not stored next to your name in our database.</p>
-        <p>In this version a vote is cast from your registered wallet, so someone who can see both the blockchain and the voter register could link the two. Anonymous voting is planned for a later version.</p>
+        <p>Your vote is anonymous. It is recorded on the blockchain with a proof that a verified voter cast it, but not who. It is sent by the election server, not from your wallet, so nobody, including the election staff, can link your vote to your name or wallet.</p>
+        <p>Your voting key and your receipt are kept only in the browser you used, under your account, so another voter who signs in on the same computer doesn't get them. Keep your backup file: you need it to vote from another browser.</p>
       </section>
     </main>
   </div>
