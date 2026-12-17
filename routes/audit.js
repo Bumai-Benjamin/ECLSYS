@@ -48,6 +48,19 @@ router.get('/audit', auth.requireLogin, async function (req, res, next) {
   var rows = data.contestants.map(function (c, i) {
     return { id: c.id, name: c.name, recount: counts[c.id] || 0, total: done ? Number(data.results[i]) : null };
   });
+  var events = data.events.slice(-MAX_EVENTS).reverse().map(function (e) {
+    return Object.assign({ text: AuditEvents.describe(e, names).text }, e);
+  });
+  // E2E run 2, D-5: while voting is open the page shows no running count and
+  // no vote's choice. Each vote keeps only its nullifier, so a voter can still
+  // find their own (ANON-5). The chain itself stays public.
+  if (!done) {
+    events = events.map(function (e) {
+      if (e.event !== 'VoteCast') return e;
+      var args = e.args && e.args.nullifier ? { nullifier: e.args.nullifier } : {};
+      return Object.assign({}, e, { text: 'Vote cast', args: args });
+    });
+  }
 
   res.render('audit.ejs', {
     unavailable: null,
@@ -55,10 +68,8 @@ router.get('/audit', auth.requireLogin, async function (req, res, next) {
     phaseName: PHASE_NAMES[data.phase] || String(data.phase),
     done: done,
     matches: done ? recountMatches(counts, data.results) : null,
-    rows: rows,
-    events: data.events.slice(-MAX_EVENTS).reverse().map(function (e) {
-      return Object.assign({ text: AuditEvents.describe(e, names).text }, e);
-    })
+    rows: done ? rows : [],
+    events: events
   });
 });
 

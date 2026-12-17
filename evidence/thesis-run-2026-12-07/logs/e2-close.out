@@ -1,0 +1,5 @@
+Database is connected successfully !
+FT-07 run 2 before close {"block":776,"phase":1,"contestants":3,"voters":20,"voteCountField":[0,0,0],"results":"WrongPhase(2, 1)","voteCastEvents":20}
+FT-07 run 2 Voting->Done {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0xbf8b92cc2daccee3337bc0e5d0eb12789604a9a99a51fd075d35988421124891","block":777,"gas":30457}
+FT-07 run 2 results {"planned":{"A":0,"B":13,"C":7},"results":[0,13,7],"eventRecount":{"2":13,"3":7},"resultsJson":{"phase":2,"candidates":[{"id":1,"name":"Candidate A (E2)","party":"Party","voteCount":0},{"id":2,"name":"Candidate B (E2)","party":"Party","voteCount":13},{"id":3,"name":"Candidate C (E2)","party":"Party"
+EXIT 0

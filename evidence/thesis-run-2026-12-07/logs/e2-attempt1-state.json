@@ -1,0 +1,171 @@
+{
+  "voters": {
+    "e2-v01": {
+      "ok": false,
+      "alert": "Too many wrong codes. Please start the registration again to get a new code.",
+      "wallet": "0x997d0e96446C0784106D9BCF413d55EEa81f215c",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 3811,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 1172,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 5151
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:16:10.902Z",
+        "formMs": 239,
+        "keyCreateMs": 2843,
+        "keyLockMs": 1012,
+        "t1_keyReady": "2026-12-06T23:16:14.996Z",
+        "registerdataMs": 422,
+        "t2_otpIssued": "2026-12-06T23:16:15.690Z",
+        "otpReadMs": 45134,
+        "t3_otpRead": "2026-12-06T23:17:00.828Z",
+        "otpverifyMs": 405,
+        "t4_registered": "2026-12-06T23:17:01.234Z",
+        "totalMs": 50332
+      }
+    },
+    "e2-v02": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x4c6cc665f30DD340e3c45D2e342Ed76438F12d6f",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 268,
+          "status": 200,
+          "alert": "An account with this email address or ID number already exists."
+        },
+        "login": {
+          "ms": 4351,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 4807
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:17:06.050Z",
+        "formMs": 66,
+        "keyCreateMs": 177,
+        "keyLockMs": 3781,
+        "t1_keyReady": "2026-12-06T23:17:10.074Z",
+        "registerdataMs": 386,
+        "t2_otpIssued": "2026-12-06T23:17:10.632Z",
+        "otpReadMs": 6685,
+        "t3_otpRead": "2026-12-06T23:17:17.317Z",
+        "otpverifyMs": 2387,
+        "t4_registered": "2026-12-06T23:17:19.705Z",
+        "totalMs": 13655
+      }
+    },
+    "e2-v03": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x4Ee3E82E2aC8521041DD60d16476CADee1000261",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 8,
+          "status": 200,
+          "alert": "An account with this email address or ID number already exists."
+        },
+        "login": {
+          "ms": 3477,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 3585
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:17:23.307Z",
+        "formMs": 304,
+        "keyCreateMs": 196,
+        "keyLockMs": 740,
+        "t1_keyReady": "2026-12-06T23:17:24.547Z",
+        "registerdataMs": 160,
+        "t2_otpIssued": "2026-12-06T23:17:25.011Z",
+        "otpReadMs": 40325,
+        "t3_otpRead": "2026-12-06T23:18:05.336Z",
+        "otpverifyMs": 4990,
+        "t4_registered": "2026-12-06T23:18:10.326Z",
+        "totalMs": 47019
+      }
+    },
+    "e2-v04": {
+      "ok": false,
+      "alert": "Too many wrong codes. Please start the registration again to get a new code.",
+      "wallet": "0x6A7AF1ab0Fd20A97Ff554Aa23bC5e2D12e11798D",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 4583,
+          "status": 200,
+          "alert": "Your are successfully registered"
+        },
+        "login": {
+          "ms": 4597,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 9473
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:18:19.809Z",
+        "formMs": 132,
+        "keyCreateMs": 187,
+        "keyLockMs": 3708,
+        "t1_keyReady": "2026-12-06T23:18:23.836Z",
+        "registerdataMs": 123,
+        "t2_otpIssued": "2026-12-06T23:18:23.992Z",
+        "otpReadMs": 47722,
+        "t3_otpRead": "2026-12-06T23:19:11.714Z",
+        "otpverifyMs": 3271,
+        "t4_registered": "2026-12-06T23:19:14.985Z",
+        "totalMs": 55176
+      }
+    },
+    "e2-v05": {
+      "ok": true,
+      "alert": "You are successfully registered",
+      "wallet": "0x676627302A4766ad80Fb1613aED368e4FF1E37bc",
+      "plan": 2,
+      "account": {
+        "register": {
+          "ms": 137,
+          "status": 200,
+          "alert": "An account with this email address or ID number already exists."
+        },
+        "login": {
+          "ms": 1420,
+          "status": 302,
+          "location": "/userInfo"
+        },
+        "accountMs": 1893
+      },
+      "timing": {
+        "t0_form": "2026-12-06T23:19:16.895Z",
+        "formMs": 343,
+        "keyCreateMs": 2263,
+        "keyLockMs": 723,
+        "t1_keyReady": "2026-12-06T23:19:20.225Z",
+        "registerdataMs": 283,
+        "t2_otpIssued": "2026-12-06T23:19:20.604Z",
+        "otpReadMs": 54695,
+        "t3_otpRead": "2026-12-06T23:20:15.299Z",
+        "otpverifyMs": 5193,
+        "t4_registered": "2026-12-06T23:20:20.492Z",
+        "totalMs": 63597
+      }
+    }
+  },
+  "contract": "0x7be48DE8eb0D0b88a73486f5F4EAEEF86ecd2e2D",
+  "electionId": "707302796806859060211346961324938117185167765037"
+}

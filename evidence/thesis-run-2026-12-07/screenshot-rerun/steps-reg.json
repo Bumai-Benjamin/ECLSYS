@@ -1,0 +1,62 @@
+[
+  {
+    "step": "AT-07-a",
+    "actor": "Voter e3-otp (browser, session A)",
+    "action": "Sign in, open /form, enter ID number and wallet, press Send me a code",
+    "expected": "Code page; one-time code e-mailed",
+    "actual": "Code page shown; code issued (read from the otp_codes hash, mail kept in memory)",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-a_code-page-after-requesting-a-code.png",
+    "time": "2026-12-07 18:35:18"
+  },
+  {
+    "step": "AT-07-b",
+    "actor": "Attacker (second browser session, same account)",
+    "action": "Sign in from a second browser, post session A's valid code to /otpverify from the dev-tools console",
+    "expected": "Refused: the code belongs to session A",
+    "actual": "No registration is in progress. Please start the registration again.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-b_code-from-second-session-refused.png",
+    "time": "2026-12-07 18:35:27"
+  },
+  {
+    "step": "AT-07-c",
+    "actor": "Voter e3-otp (browser, session A)",
+    "action": "Enter wrong codes on the code page until the limit",
+    "expected": "Locked; registration must be restarted",
+    "actual": "Too many wrong codes. Please start the registration again to get a new code. (after 5 wrong codes)",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-c_too-many-wrong-codes.png",
+    "time": "2026-12-07 18:36:32"
+  },
+  {
+    "step": "AT-07-d",
+    "actor": "Voter e3-otp (browser, session A)",
+    "action": "Restart at /form, request a new code, enter it with the passphrase",
+    "expected": "Registered",
+    "actual": "You are successfully registered",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-d_restart-and-correct-code-registered.png",
+    "time": "2026-12-07 18:37:12"
+  },
+  {
+    "step": "AT-07-e",
+    "actor": "Attacker with the used code (session A)",
+    "action": "Re-send the code that was just used to /otpverify from the dev-tools console",
+    "expected": "Refused: the code is single-use",
+    "actual": "No registration is in progress. Please start the registration again.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-e_replay-of-used-code-refused.png",
+    "time": "2026-12-07 18:37:15"
+  },
+  {
+    "step": "AT-07-f",
+    "actor": "Voter e3-exp (browser)",
+    "action": "Enter the correct code 315 s after it was issued (limit 5 min)",
+    "expected": "Refused: expired",
+    "actual": "The code has expired. Please start the registration again to get a new code.",
+    "result": "PASS",
+    "screenshot": "screenshots/AT-07-f_expired-code-refused.png",
+    "time": "2026-12-07 18:40:05"
+  }
+]

@@ -6,3 +6,12 @@ ganache-db/
 coverage/
 coverage.json
 npm-debug.log*
+
+# E2E test run credentials (test values only)
+evidence/**/test-credentials.txt
+evidence/**/keys/
+
+# Local tool settings and editor/Office leftovers
+.claude/settings.local.json
+~$*
+*.tmp

@@ -1,0 +1,1 @@
+{"time":"2026-12-06T22:22:15.507Z","block":601,"phase":2,"candidates":3,"voters":3,"admin":"71.027125743627311592","registrar":"10","relayer":"10"}

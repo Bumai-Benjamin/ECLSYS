@@ -21,6 +21,8 @@ App = {
 
   init: async function () {
     App.me = await (window.ShellMe || Promise.resolve(null));
+    // D-3: the key and receipt this browser keeps belong to this account
+    App.owner = window.VoteStore ? await VoteStore.owner(App.me && App.me.wallet) : null;
     App.renderSteps();
     App.loadPublicResults();
     return await App.initWeb3();
@@ -83,8 +85,10 @@ App = {
   // administer the election.
   readChainState: async function (instance) {
     App.phase = Number(await instance.state());
-    var voter = await instance.voters(App.account);
-    App.hasVoted = !!(voter.hasVoted !== undefined ? voter.hasVoted : voter[1]);
+    // ANON-4: the chain no longer knows who voted. This browser remembers its
+    // own receipt for this election (ANON-5).
+    App.electionId = (await instance.electionId()).toString(10);
+    App.hasVoted = !!App.storedReceipt();
     if (App.isAdminPage()) {
       var role = await instance.ADMIN_ROLE();
       App.walletInput.isAdminAccount = !!(await instance.hasRole(role, App.account));
@@ -273,10 +277,13 @@ App = {
     var ballot = $('#ballot');
     if (!ballot.length) return;
     if (App.hasVoted) {
+      var receipt = App.storedReceipt();
+      if (receipt) return App.showReceipt(receipt);
       $('#chain-content').attr('hidden', true);
       $('#already-voted').removeAttr('hidden');
       return;
     }
+    App.renderKeyPanel();
     if (App.phase !== 1) {
       $('#chain-content').attr('hidden', true);
       return;
@@ -338,41 +345,135 @@ App = {
     };
   },
 
-  // ------------- voting code (UI-7, spec §4.4) -------------
+  // ------------- voting code (UI-7, spec §4.4; ANON-2, ANON-3) -------------
+  // The vote is a zero-knowledge proof made here, from the voter's key, and
+  // sent by the server's relayer: MetaMask doesn't sign it, so the voter's
+  // wallet is not in the vote transaction.
+  // D-3: per signed-in account (vote-store.js), so on a shared computer one
+  // voter never gets another's key or receipt. null: nothing saved or read.
+  owner: null,
+
+  keyStore: function () {
+    return window.VoteStore ? VoteStore.keyName(App.owner) : null;
+  },
+
+  receiptStore: function () {
+    return window.VoteStore ? VoteStore.receiptName(App.electionId, App.owner) : null;
+  },
+
+  savedKey: function () {
+    var name = App.keyStore();
+    return name ? localStorage.getItem(name) : null;
+  },
+
+  storedReceipt: function () {
+    var name = App.receiptStore();
+    if (!name) return null;
+    try { return JSON.parse(localStorage.getItem(name) || 'null'); } catch (e) { return null; }
+  },
+
+  // The encrypted key: from this browser, or from the backup file chosen
+  readVotingKey: function () {
+    var stored = App.savedKey();
+    if (stored) return Promise.resolve(stored);
+    var file = ($('#key-file')[0] || {}).files;
+    if (!file || !file.length) return Promise.reject(new Error('Choose your voting key backup file first.'));
+    return file[0].text();
+  },
+
+  renderKeyPanel: function () {
+    var saved = !!App.savedKey();
+    $('#key-saved').prop('hidden', !saved);
+    $('#key-file-field').prop('hidden', saved);
+  },
+
   castVote: function (id) {
     var contestantId = id || $('input[name="candidate"]:checked').val();
     var progress = $('#vote-progress');
+    var passphrase = String($('#key-passphrase').val() || '');
     App.clearMessage();
-    if (!App.contractReady()) return null;
+    // Not contractReady(): the vote is not a MetaMask transaction, but it does
+    // need the election read from the chain (review I3).
+    if (!App.electionId) {
+      App.alert(CHAIN_DOWN, 'error');
+      return null;
+    }
+    if (!window.VotingKey) {
+      App.alert('The voting code did not load. Reload the page and try again.', 'error');
+      return null;
+    }
     return Pending.run('vote', function () {
       $('#review-vote').prop('disabled', true);
-      progress.text('Confirm the transaction in MetaMask…');
-      return App.contracts.Contest.deployed().then(function (instance) {
-        var sent = instance.vote(contestantId, { from: App.account });
-        if (sent && typeof sent.on === 'function') {
-          sent.on('transactionHash', function () { progress.text('Recording your vote…'); });
+      var identity;
+      var group;
+      progress.text('Unlocking your voting key…');
+      return App.readVotingKey().then(function (json) {
+        return VotingKey.unlock(json, passphrase);
+      }).then(function (id) {
+        identity = id;
+        return $.getJSON('/api/group');
+      }).then(function (g) {
+        group = g;
+        if (Number(g.phase) !== 1) throw new Error('Voting is not open.');
+        if (String(g.electionId) !== App.electionId) throw new Error('The election changed. Reload the page.');
+        if (g.members.indexOf(identity.commitment.toString()) === -1) {
+          throw new Error('This voting key is not on the list of verified voters for this election.');
         }
-        return sent;
+        progress.text('Making your anonymous vote. This takes a few seconds…');
+        return VotingKey.prove(identity, g.members, contestantId, g.electionId);
+      }).then(function (proof) {
+        progress.text('Recording your vote…');
+        return App.postVote(proof);
       }).then(function (result) {
-        if (ChainErrors.reverted(result)) throw App.revertError();
+        // UI-9: the relayer's receipt status, checked like a MetaMask receipt
+        if (ChainErrors.reverted({ receipt: { status: result.status } })) throw App.revertError();
         progress.text('');
+        if (App.receiptStore()) localStorage.setItem(App.receiptStore(), JSON.stringify(result));
         App.hasVoted = true;
         App.renderSteps();
         App.showReceipt(result);
       }).catch(function (err) {
         progress.text('');
         $('#review-vote').prop('disabled', !$('input[name="candidate"]:checked').length);
-        App.showError(err, 'castVote');
+        App.alert(App.voteErrorText(err), 'error');
       });
     });
   },
 
+  // POST /api/vote with a CSRF token. No cookie-free option: the global CSRF
+  // check covers every POST (SEC-9).
+  postVote: function (proof) {
+    return $.getJSON('/api/csrf').then(function (t) {
+      return $.ajax({
+        url: '/api/vote',
+        method: 'POST',
+        contentType: 'application/json',
+        headers: { 'X-CSRF-Token': t.token },
+        data: JSON.stringify({ proof: proof }),
+        dataType: 'json'
+      });
+    });
+  },
+
+  voteErrorText: function (err) {
+    var body = err && err.responseJSON;
+    if (body && body.message) return body.message;
+    if (err && err.status === 403) return 'This page has expired. Reload it and try again.';
+    if (err && err.message) return err.message;
+    return 'Your vote could not be sent. Please try again in a moment.';
+  },
+
+  // ANON-5: the transaction and the nullifier. The nullifier shows on the
+  // audit page next to the vote, without saying who cast it.
   showReceipt: function (result) {
-    var tx = (result && (result.tx || (result.receipt && result.receipt.transactionHash))) || '';
-    var block = result && result.receipt ? result.receipt.blockNumber : '';
+    var tx = (result && (result.txHash || result.tx || (result.receipt && result.receipt.transactionHash))) || '';
+    var block = result && (result.blockNumber || (result.receipt && result.receipt.blockNumber)) || '';
+    var nullifier = (result && result.nullifier) || '';
     $('#receipt-tx').text(Templates.shortHash(tx)).attr('title', tx);
     $('#receipt-block').text(String(block));
+    $('#receipt-nullifier').text(nullifier);
     $('#chain-content').attr('hidden', true);
+    $('#already-voted').attr('hidden', true);
     $('#receipt').removeAttr('hidden').trigger('focus');
   },
 

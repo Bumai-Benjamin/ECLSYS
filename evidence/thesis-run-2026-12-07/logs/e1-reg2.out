@@ -1,0 +1,24 @@
+Database is connected successfully !
+AT-07 expiry code issued {"status":200,"otpPage":true,"issuedAt":"2026-12-06T22:53:33.695Z"}
+FT-08 role holders {"admin":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","adminHasRole":true,"registrar":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","registrarHasRole":true,"relayer":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","relayerHasRole":true,"ganacheAccounts1to4HaveAnyRole":false}
+FT-08 control: senders of VoterRegistered txs {"senders":{"0xffcf8fdee72ac11b5c542428b35eef5769c409f0":7,"0x91764bf74ffa692b225692cd9a4b334725ed7f20":1},"firstTx":"0x98cf57eb9670a4dbe5fd914500af6efa94c3e82138b8e24f6191357f2903820d"}
+AT-04 voterRegisteration from relayer {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0x51f2147e4a12668F167FdC12745c67BAf02FFA4B, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addVoter from relayer {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0x51f2147e4a12668F167FdC12745c67BAf02FFA4B, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+AT-04 addContestant from registrar {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from registrar {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 grantRole(ADMIN) to itself from registrar {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0, 0x0000000000000000000000000000000000000000000000000000000000000000)"}
+AT-04 addContestant from relayer {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0x51f2147e4a12668F167FdC12745c67BAf02FFA4B, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 changeState(1) from relayer {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0x51f2147e4a12668F167FdC12745c67BAf02FFA4B, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+AT-04 grantRole(ADMIN) to itself from relayer {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"AccessControlUnauthorizedAccount(0x51f2147e4a12668F167FdC12745c67BAf02FFA4B, 0x0000000000000000000000000000000000000000000000000000000000000000)"}
+FT-09 unregistered identity during Registration (/api/vote) {"status":400,"body":{"error":"not-voting","message":"Voting is not open."}}
+FT-07 zero state (Registration) {"block":652,"phase":0,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 0)","voteCastEvents":0}
+FT-02 commitments in on-chain group {"members":8,"allPresent":true,"checked":6,"sample":"18770597290907039517818416738198892073633727398633174300273540410882230017002"}
+FT-02 DB-wide search for commitments {"tables":6,"rowsScanned":171,"hits":[]}
+FT-02 server log search for commitments {"bytes":14379,"lines":222,"hits":0}
+FT-02 voter row {"row":{"reg_id":61,"id_number":"92071000101","first_name":"Test","last_name":"e1v1","email_address":"e1-v1@example.test","gender":"Female","Dob":"1990-03-11T22:00:00.000Z","password":"$2a$12$...(bcrypt, 60 chars)","Is_registered":"YES","account_address":"0xCF82b9d0F369Df4746aaC196224bc3B17Da3C95e",
+FT-02 registered_users row {"rows":[{"reg_used_id":15,"Account_address":"0xCF82b9d0F369Df4746aaC196224bc3B17Da3C95e","Is_registered":"Yes"}]}
+FT-02 MemberAdded events (on-chain leaves) {"count":8,"leaves":[{"index":"0","commitment":"18770597290907039517...","tx":"0x958533fa8291"},{"index":"1","commitment":"38069515110929195601...","tx":"0x9c38abc3b04a"},{"index":"2","commitment":"86110176443565699264...","tx":"0xe2efdede5d03"},{"index":"3","commitment":"13992735576426706903...","t
+waiting 293 s for OTP expiry
+AT-07 expired code {"ageSeconds":318,"status":200,"alert":"The code has expired. Please start the registration again to get a new code."}
+REG END {"chain":{"block":652,"phase":0,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 0)","voteCastEvents":0},"balances":{"acct0":"70.986351653527409525","acct1":"99.965396759245772204","acct2":"99.970556419968636548","acct3":"99.99477648","acct4":"99.99496488"}}
+EXIT 0

@@ -1,0 +1,29 @@
+Database is connected successfully !
+FT-07 before close {"block":666,"phase":1,"contestants":2,"voters":8,"voteCountField":[0,0],"results":"WrongPhase(2, 1)","voteCastEvents":5}
+FT-06 control Voting->Done {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":true,"tx":"0x7c5a7729749e7a0f2622036bda64b59e43fbe48918856c5aac495b3dacc0eba5","block":667,"gas":30457}
+FT-07 results() after Done {"block":667,"phase":2,"contestants":2,"voters":8,"voteCountField":[3,2],"results":[3,2],"voteCastEvents":5}
+LIM-03 castVote after Done (eth_call from relayer) {"from":"0x51f2147e4a12668F167FdC12745c67BAf02FFA4B","mode":"eth_call","ok":false,"revert":"WrongPhase(1, 2)"}
+LIM-03 castVote after Done from acct 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":false,"revert":"WrongPhase(1, 2)"}
+LIM-03 /api/vote after Done {"status":400,"body":{"error":"not-voting","message":"Voting is not open."}}
+LIM-03 voterRegisteration after Done (eth_call from registrar) {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"WrongPhase(0, 2)"}
+LIM-03 addVoter after Done (eth_call from registrar) {"from":"0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0","mode":"eth_call","ok":false,"revert":"WrongPhase(0, 2)"}
+LIM-03 voterRegisteration after Done from acct 0 (admin) {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"WrongPhase(0, 2)"}
+LIM-03 addVoter after Done from acct 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238)"}
+LIM-03 addContestant after Done from acct 0 {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"WrongPhase(0, 2)"}
+LIM-03 addContestant after Done from acct 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+LIM-03 changeState(0) after Done from acct 0 {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"InvalidPhaseChange(2, 0)"}
+LIM-03 changeState(1) after Done from acct 0 {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"InvalidPhaseChange(2, 1)"}
+LIM-03 changeState(2) after Done from acct 0 {"from":"0x91764BF74fFa692B225692Cd9a4B334725ed7f20","mode":"sent","ok":false,"revert":"InvalidPhaseChange(2, 2)"}
+LIM-03 changeState(2) after Done from acct 3 {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":false,"revert":"AccessControlUnauthorizedAccount(0x5646963fEC5AD7D4952a8e96ffa810804d259878, 0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)"}
+LIM-03 state before/after attempts {"before":{"block":667,"phase":2,"contestants":2,"voters":8,"voteCountField":[3,2],"results":[3,2],"voteCastEvents":5},"after":{"block":676,"phase":2,"contestants":2,"voters":8,"voteCountField":[3,2],"results":[3,2],"voteCastEvents":5},"identical":true}
+PT-04 recount {"eventRecount":{"1":3,"2":2},"results":[3,2],"resultsJson":{"phase":2,"candidates":[{"id":1,"name":"Candidate A (E1)","party":"Party A","voteCount":3},{"id":2,"name":"Candidate B (E1)","party":"Party B","voteCount":2}]},"auditPageHasRecount":true}
+PT-01 vote transactions {"relayer":"0x3894a7fE2A6064f0aa675639F71cBECc58194E9f","txs":[{"tx":"0x68e0a27222c725000c11414b9423ffea8c50e1742eecc2bf1bef80bda0b4b4f6","block":658,"from":"0x51f2147e4a12668f167fdc12745c67baf02ffa4b","contestantId":"1","nullifier":"131752226130335030264310510953020603287765080958799197426458554423
+PT-02 registration vs vote transactions {"registrations":[{"tx":"0x98cf57eb9670a4dbe5fd914500af6efa94c3e82138b8e24f6191357f2903820d","block":616,"time":"2026-12-06T22:40:53.000Z","from":"0xffcf8fdee72ac11b5c542428b35eef5769c409f0","wallet":"0xCF82b9d0F369Df4746aaC196224bc3B17Da3C95e"},{"tx":"0xc51dc8c398d47b5f50bd1d74a1d152f6912f2e54b6d2d
+PT-02 server log lines for /api/vote {"count":69,"sample":["26.12.07 00:50:49 400 POST /api/vote","26.12.07 00:53:49 400 POST /api/vote","26.12.07 01:01:49 200 POST /api/vote","26.12.07 01:04:23 200 POST /api/vote","26.12.07 01:04:23 400 POST /api/vote"],"nullifiersInLog":0,"commitmentsInLog":0,"keyMaterialInLog":false}
+AT-05 DB search: commitments {"tables":6,"rowsScanned":185,"hits":[]}
+AT-05 DB search: nullifiers {"tables":6,"rowsScanned":185,"hits":[]}
+AT-05 DB search: vote tx hashes {"tables":6,"rowsScanned":185,"hits":[]}
+AT-05 timing join sessions vs votes {"sessionsWithEmail":12,"join":[{"voteTx":"0x68e0a27222","voteTime":"2026-12-06T23:01:39.000Z","contestant":"1","nearestSession":{"email":"e1-v1@example.test","seconds":101},"actualVoter":"unknown","correctGuess":false},{"voteTx":"0x08c50ccb37","voteTime":"2026-12-06T23:04:18.000Z","contestant":"1",
+AT-05 audit_log voter_registered times (vs registration txs, public) {"rows":[{"action":"voter_registered","created_at":"2026-12-06T22:40:54.000Z","email_address":"e1-v1@example.test"},{"action":"voter_registered","created_at":"2026-12-06T22:41:38.000Z","email_address":"e1-v2@example.test"},{"action":"voter_registered","created_at":"2026-12-06T22:42:36.000Z","email_a
+AT-06 stored password hash {"email":"e1-target@example.test","prefix":"$2a$12$","costFactor":12,"length":60,"plaintextStored":false}
+CLOSE END {"chain":{"block":676,"phase":2,"contestants":2,"voters":8,"voteCountField":[3,2],"results":[3,2],"voteCastEvents":5}}

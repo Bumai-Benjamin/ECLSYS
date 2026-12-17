@@ -3,6 +3,31 @@
 Requirement IDs refer to [REQUIREMENTS.md](REQUIREMENTS.md). Decisions are in
 [docs/decisions.md](docs/decisions.md).
 
+## Anonymous voting with Semaphore groups (2026-12-06)
+
+ANON-0 to ANON-5. Decision D-004; spike result in `docs/anon-spike.md`.
+
+- **ANON-4** `NamVoting` takes the Semaphore address and creates its own voter
+  group, of which it is the only admin. New: `addVoter(commitment)`
+  (registrar, Registration only), `castVote(proof)`, `semaphore`, `groupId`,
+  `electionId`, `voterCount()`. A proof must come from a key in the group, for
+  this election (`scope`), for a real candidate; its nullifier allows one vote
+  per key. `vote(id)` now always reverts `AnonymousVotingOnly()`.
+  `VoteCast` carries the nullifier. `npm run migrate` also deploys
+  `PoseidonT3`, `SemaphoreVerifier` and `Semaphore`.
+- **ANON-1** After the OTP the browser creates the voter's key, locks it with a
+  passphrase (PBKDF2 + AES-GCM) and offers a backup download. Only the
+  commitment is sent; the server adds it on-chain and stores it nowhere.
+- **ANON-2 / ANON-3** `/voting` makes the proof in the browser (depth 10,
+  circuit files served from `/assets/semaphore/`) and posts it to the new
+  `POST /api/vote`, which needs no login. The relayer (`RELAYER_PRIVATE_KEY`)
+  dry-runs it, then sends it. Also new: `GET /api/group`, `GET /api/csrf`. The
+  CSP allows `'wasm-unsafe-eval'` and `blob:` workers for the proof.
+- **ANON-5** The receipt shows the transaction and nullifier; `/audit` lists
+  nullifiers and highlights the voter's own vote in their browser.
+- New dependencies: `@semaphore-protocol/contracts@4.14.5`, `esbuild@0.24.2`
+  (dev). New script: `npm run build:anon`.
+
 ## Admin Dashboard and signed-in audit page (2026-11-29)
 
 - The admin **Candidates** page is now called **Dashboard** (menu, title,

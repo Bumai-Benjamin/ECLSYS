@@ -1,0 +1,156 @@
+[
+  {
+    "step": "AT-06-a",
+    "desc": "lockout after ten failed logins",
+    "actor": "Attacker (browser)",
+    "action": "Sign in to e1-target@example.test with the CORRECT password after 10 scripted wrong guesses",
+    "expected": "Refused: account locked for 15 minutes",
+    "actual": "HTTP 429 page: Too many failed logins for this account. Please wait 15 minutes",
+    "result": "PASS",
+    "time": "2026-12-06 22:54:35",
+    "screenshot": "screenshots/AT-06-a_lockout-after-ten-failed-logins.png"
+  },
+  {
+    "step": "AT-10-a",
+    "desc": "voter refused at admin sign-in",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Sign in at /adlogin with the voter account and its correct password",
+    "expected": "Refused: the account has no admin role",
+    "actual": "Same message as a wrong password: Your Email Address or password is wrong; no session created",
+    "result": "PASS",
+    "time": "2026-12-06 22:56:27",
+    "screenshot": "screenshots/AT-10-a_voter-refused-at-admin-sign-in.png"
+  },
+  {
+    "step": "AT-08-a",
+    "desc": "victim ID refused for attacker account",
+    "actor": "Attacker e1-attacker (browser)",
+    "action": "At /form enter voter e1-v1 ID number (92071000101) with an attacker wallet and press Send me a code",
+    "expected": "Refused by the ID-matches-account check; no OTP, no transaction",
+    "actual": "That ID number does not match your account. No code page, no VoterRegistered event",
+    "result": "PASS",
+    "time": "2026-12-06 22:57:36",
+    "screenshot": "screenshots/AT-08-a_victim-id-refused-for-attacker-account.png"
+  },
+  {
+    "step": "FT-09-a",
+    "desc": "voting page open with two candidates",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Sign in and open /voting during the Voting phase",
+    "expected": "Ballot with Candidate A and B; steps Account and Verify wallet done",
+    "actual": "Ballot shown, Voting is open; MetaMask banner only warns the connected account differs (no MetaMask step needed to vote)",
+    "result": "PASS",
+    "time": "2026-12-06 23:02:15",
+    "screenshot": "screenshots/FT-09-a_voting-page-open-with-two-candidates.png"
+  },
+  {
+    "step": "FT-09-b",
+    "desc": "review dialog before casting",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Choose Candidate A, choose the key backup file, enter the passphrase, press Review my vote",
+    "expected": "Confirmation dialog naming the choice",
+    "actual": "Check your vote: Candidate A (E1) (Party A), cannot be changed",
+    "result": "PASS",
+    "time": "2026-12-06 23:02:20",
+    "screenshot": "screenshots/FT-09-b_review-dialog-before-casting.png"
+  },
+  {
+    "step": "FT-09-c",
+    "desc": "proof generated in the browser",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Press Cast vote",
+    "expected": "Key unlocked and the zero-knowledge proof built locally",
+    "actual": "Making your anonymous vote. This takes a few seconds... (about 30 s on this laptop including key unlock)",
+    "result": "PASS",
+    "time": "2026-12-06 23:02:24",
+    "screenshot": "screenshots/FT-09-c_proof-generated-in-the-browser.png"
+  },
+  {
+    "step": "FT-09-d",
+    "desc": "vote receipt with tx block and nullifier",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Wait for the relayed transaction",
+    "expected": "Receipt with transaction hash, block number and nullifier",
+    "actual": "Your vote is recorded. Tx 0x68e0...b4f6, block 658, nullifier 131752226130...962974",
+    "result": "PASS",
+    "time": "2026-12-06 23:02:28",
+    "screenshot": "screenshots/FT-09-d_vote-receipt-with-tx-block-and-nullifier.png"
+  },
+  {
+    "step": "FT-03-a",
+    "desc": "second visit shows receipt and no ballot",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Reload /voting after voting, to vote again",
+    "expected": "Client refuses a second attempt and sends nothing",
+    "actual": "Vote step Done; page shows the stored receipt and no ballot or Cast button; no /api/vote request",
+    "result": "PASS",
+    "time": "2026-12-06 23:03:10",
+    "screenshot": "screenshots/FT-03-a_second-visit-shows-receipt-and-no-ballot.png"
+  },
+  {
+    "step": "PT-05-a",
+    "desc": "voter finds own nullifier on audit during voting",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Open /audit after voting and expand the highlighted vote",
+    "expected": "Own vote found by nullifier; choice not revealed while voting is open",
+    "actual": "Block 658 Your vote, VoteCast with only the nullifier 131752...962974 (same as receipt); no candidate shown, totals hidden until close",
+    "result": "PASS",
+    "time": "2026-12-06 23:03:50",
+    "screenshot": "screenshots/PT-05-a_voter-finds-own-nullifier-on-audit-during-voting.png"
+  },
+  {
+    "step": "PT-04-a",
+    "desc": "audit page during voting hides totals",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Open /audit while the phase is Voting",
+    "expected": "Contract address and phase shown; re-count hidden until Done",
+    "actual": "Contract 0x08A7...8ca3, Phase Voting, Totals are hidden until voting ends",
+    "result": "PASS",
+    "time": "2026-12-06 23:03:55",
+    "screenshot": "screenshots/PT-04-a_audit-page-during-voting-hides-totals.png"
+  },
+  {
+    "step": "FT-07-a",
+    "desc": "E1 results page A3 B2",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Open /result after the admin closed the election",
+    "expected": "Planned tally A=3, B=2",
+    "actual": "Candidate A (E1) 3 (60%), Candidate B (E1) 2 (40%)",
+    "result": "PASS",
+    "time": "2026-12-06 23:11:20",
+    "screenshot": "screenshots/FT-07-a_e1-results-page-a3-b2.png"
+  },
+  {
+    "step": "FT-07-b",
+    "desc": "E1 audit recount matches contract",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Open /audit after close",
+    "expected": "Event re-count equals results()",
+    "actual": "Re-count A 3 / B 2 equals contract totals 3 / 2; Re-count matches the contract totals",
+    "result": "PASS",
+    "time": "2026-12-06 23:11:25",
+    "screenshot": "screenshots/FT-07-b_e1-audit-recount-matches-contract.png"
+  },
+  {
+    "step": "PT-05-b",
+    "desc": "E1 audit events after close with own vote",
+    "actor": "Voter e1-v1 (browser)",
+    "action": "Scroll the audit events after close",
+    "expected": "Five VoteCast events, own vote highlighted, no wallet shown on votes",
+    "actual": "Blocks 658-663: 3 for A, 2 for B; block 658 highlighted as Your vote",
+    "result": "PASS",
+    "time": "2026-12-06 23:11:29",
+    "screenshot": "screenshots/PT-05-b_e1-audit-events-after-close-with-own-vote.png"
+  },
+  {
+    "step": "FT-07-c",
+    "desc": "E2 results page A0 B13 C7",
+    "actor": "Public (Chrome)",
+    "action": "Open /result after Election 2 closed (block 777)",
+    "expected": "Planned tally A=0, B=13, C=7",
+    "actual": "Candidate B (E2) 13 (65%), Candidate C (E2) 7 (35%), Candidate A (E2) 0; Voting closed",
+    "result": "PASS",
+    "time": "2026-12-06 23:43:53",
+    "screenshot": "screenshots/FT-07-c_e2-results-page-a0-b13-c7.png"
+  }
+]

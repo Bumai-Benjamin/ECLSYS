@@ -33,6 +33,7 @@
         <section class="panel" aria-labelledby="recount-title">
           <h2 id="recount-title">Re-count</h2>
           <p class="muted">The number of vote events for each candidate, counted on this page.</p>
+          <% if (done) { %>
           <div class="table-wrap">
             <table class="table table-stack">
               <thead>
@@ -40,7 +41,7 @@
                   <th scope="col">#</th>
                   <th scope="col">Candidate</th>
                   <th scope="col">Re-count</th>
-                  <% if (done) { %><th scope="col">Contract total</th><% } %>
+                  <th scope="col">Contract total</th>
                 </tr>
               </thead>
               <tbody>
@@ -49,20 +50,19 @@
                   <td data-label="#"><%= r.id %></td>
                   <td data-label="Candidate"><%= r.name %></td>
                   <td data-label="Re-count"><%= r.recount %></td>
-                  <% if (done) { %><td data-label="Contract total"><%= r.total %></td><% } %>
+                  <td data-label="Contract total"><%= r.total %></td>
                 </tr>
               <% }) %>
               </tbody>
             </table>
           </div>
-          <% if (done) { %>
             <% if (matches) { %>
               <div class="alert alert-success" role="status">Re-count matches the contract totals.</div>
             <% } else { %>
               <div class="alert alert-danger" role="alert">WARNING: re-count does not match the contract totals.</div>
             <% } %>
           <% } else { %>
-            <p class="muted">Totals are hidden until voting ends.</p>
+            <p class="muted">Totals are hidden until voting ends. The re-count and the candidate of each vote appear here when voting closes.</p>
           <% } %>
         </section>
 
@@ -75,7 +75,7 @@
               </thead>
               <tbody>
               <% events.forEach(function (e) { %>
-                <tr>
+                <tr<% if (e.event === 'VoteCast' && e.args.nullifier) { %> data-nullifier="<%= e.args.nullifier %>"<% } %>>
                   <td data-label="Block"><%= e.blockNumber %></td>
                   <td data-label="What happened"><%= e.text %>
                     <details class="raw">
@@ -99,5 +99,7 @@
       <% } %>
     </main>
   </div>
+  <script src="/js/vote-store.js"></script>
+  <script src="/js/audit-receipt.js"></script>
 </body>
 </html>

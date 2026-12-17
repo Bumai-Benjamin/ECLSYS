@@ -1,0 +1,4 @@
+Database is connected successfully !
+AT-03 re-entrant attack() {"attacker":"0xCE4545cDc35d439A6B557ABBF1Fd121b7bA1C2A0","result":{"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"sent","ok":false,"revert":"Semaphore__YouAreUsingTheSameNullifierTwice()"},"callbackPath":{"ok":false,"revert":"VM Exception while processing transaction: revert"},"before":
+AT-03 nullifier still unused (single() as eth_call) {"from":"0x5646963fEC5AD7D4952a8e96ffa810804d259878","mode":"eth_call","ok":true}
+AT-09 flood summary {"summary":{"random bytes -> 400 ":10,"malformed JSON proof -> 400 bad-proof":5,"random proof numbers (real root) -> 400 invalid-proof":20,"non-member proof -> 400 not-a-voter":5,"wrong-scope proof -> 400 wrong-election":3,"duplicate of a counted proof -> 400 already-voted":10,"no CSRF token -> 403 

@@ -115,13 +115,23 @@ async function startRegistration(userOverrides, agentOptions) {
   return { a: a, user: user, wallet: wallet, res: res };
 }
 
+// A random identity commitment, as the browser's voting key sends (ANON-1):
+// any number between 1 and the BN254 field size.
+function newCommitment() {
+  return (BigInt('0x' + require('crypto').randomBytes(31).toString('hex')) + 1n).toString();
+}
+
 // POST a code to /otpverify, using the CSRF token from the code-entry page.
-function submitOtp(reg, otp) {
-  return reg.a.post('/otpverify').type('form').send({ otp: otp, _csrf: csrfFrom(reg.res.text) });
+// The browser adds the voting key's commitment; pass extra.identity_commitment
+// to send another value ('' for none).
+function submitOtp(reg, otp, extra) {
+  var body = Object.assign({ otp: otp, _csrf: csrfFrom(reg.res.text), identity_commitment: newCommitment() }, extra);
+  return reg.a.post('/otpverify').type('form').send(body);
 }
 
 module.exports = {
   query: query, adminQuery: adminQuery, agent: agent, csrfFrom: csrfFrom, submitForm: submitForm, newVoter: newVoter,
   createUser: createUser, login: login, adminLogin: adminLogin,
-  newWallet: newWallet, lastOtp: lastOtp, startRegistration: startRegistration, submitOtp: submitOtp
+  newWallet: newWallet, lastOtp: lastOtp, startRegistration: startRegistration, submitOtp: submitOtp,
+  newCommitment: newCommitment
 };
